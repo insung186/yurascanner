@@ -9,7 +9,11 @@ class TasksTemplate extends BaseTemplate {
 
     generatePrompt(pageRepresentation) {
         let prompt = dedent(`
-        Use the following list of button labels on the website to generate a list of tasks to complete on the website. Adding items, Editing items and, finally, Deleting items. Keep tasks simple and straight to point. Like, "Add a product", "Send E-mail", "Delete a comment".
+        Use the following list of button labels on the website to generate a list of simple user tasks.
+        Return plain text only, with exactly one task per line.
+        Do not use markdown, bullets, numbering, headings, categories, or explanations.
+        Do not output generic section titles like "Adding items", "Editing items", or "Deleting items".
+        Example tasks: "Add a product", "Send E-mail", "Delete a comment".
         ${pageRepresentation}
 
         The list of tasks:

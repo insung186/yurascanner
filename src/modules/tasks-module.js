@@ -120,7 +120,33 @@ class TasksModule {
     }
 
     async #parseReply(reply) {
-        return reply.split('\n').filter((task) => task !== '');
+        let filteredTasks = [];
+        let ignoredHeadings = new Set([
+            'adding items',
+            'editing items',
+            'deleting items',
+            'the list of tasks:'
+        ]);
+
+        for (let task of reply.split('\n')) {
+            task = task.trim();
+            task = task.replace(/^```+/, '').trim();
+            task = task.replace(/^[-*•]\s+/, '').trim();
+            task = task.replace(/^\d+[.)]\s+/, '').trim();
+            task = task.replace(/^\*\*(.*?)\*\*:?$/, '$1').trim();
+
+            if (task === '') {
+                continue;
+            }
+
+            if (ignoredHeadings.has(task.toLowerCase().replace(/:$/, ''))) {
+                continue;
+            }
+
+            filteredTasks.push(task);
+        }
+
+        return filteredTasks;
     }
 
     getCurrentTask() {
