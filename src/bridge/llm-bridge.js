@@ -34,11 +34,14 @@ class LLMBridge {
             this.model = program.opts().model;
         }
 
+        this.baseURL = program.opts().modelEndpoint || process.env.OPENAI_BASE_URL;
+        this.apiKey = process.env.OPENAI_API_KEY || process.env.MINIMAX_API_KEY;
+
         if (!program.opts().manual) {
             // Setup LLM API
             this.openai = new OpenAI({
-                apiKey: this.model.includes('gpt') ? process.env.OPENAI_API_KEY : 'na',
-                baseURL: program.opts().modelEndpoint
+                apiKey: this.apiKey,
+                baseURL: this.baseURL
             });
         }
     }
@@ -147,17 +150,29 @@ class LLMBridge {
             }
         }
 
-        let reply = completion.choices[0].message.content;
+        let rawReply = completion.choices[0].message.content ?? '';
+        if (Array.isArray(rawReply)) {
+            rawReply = rawReply.map((part) => {
+                if (typeof part === 'string') {
+                    return part;
+                }
+                if (part.text) {
+                    return part.text;
+                }
+                return JSON.stringify(part);
+            }).join('\n');
+        }
+        let reply = this._sanitizeReply(rawReply);
 
         //console.log("TOKENS USED:", completion.data.usage.total_tokens);
 
         // Update chat history
-        let replyMessage = {role: 'assistant', content: reply};
+        let replyMessage = {role: 'assistant', content: rawReply};
         this.chatHistory.push(replyMessage);
 
         // Write the conversation to file
         let prompt = messages.slice(-1)[0].content;
-        this._writeConversationToFile(prompt, reply);
+        this._writeConversationToFile(prompt, rawReply);
 
         console.log(replyColor(reply) + '\n');
         return reply
@@ -172,6 +187,15 @@ class LLMBridge {
 
     async _wrapPromptMessage(prompt) {
         return {role: "user", content: prompt};
+    }
+
+
+    _sanitizeReply(reply) {
+        if (typeof reply !== 'string') {
+            return '';
+        }
+
+        return reply.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
     }
 
 
