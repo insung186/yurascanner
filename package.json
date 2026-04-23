@@ -18,6 +18,10 @@
   "bin": {
     "yurascanner": "./src/main.js"
   },
+  "scripts": {
+    "coverage:report": "nyc report",
+    "coverage:clean": "rm -rf .nyc_output coverage"
+  },
   "devDependencies": {
     "nyc": "^15.1.0"
   }

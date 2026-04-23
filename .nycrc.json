@@ -1,0 +1,11 @@
+{
+  "temp-dir": "./.nyc_output",
+  "report-dir": "./coverage",
+  "reporter": ["text-summary", "html", "lcov", "json-summary"],
+  "all": false,
+  "cache": false,
+  "instrument": false,
+  "source-map": false,
+  "skip-full": false,
+  "check-coverage": false
+}

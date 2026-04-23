@@ -1,0 +1,7 @@
+node_modules/
+.env
+output/
+
+# istanbul / nyc
+.nyc_output/
+coverage/

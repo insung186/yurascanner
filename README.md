@@ -88,6 +88,66 @@ A complete list of the supported command-line options can be obtained via:
 yurascanner --help
 ```
 
+## JavaScript Coverage (istanbul)
+
+YuraScanner can instrument every same-host JS file served by the target
+application on the fly and collect line/branch/statement coverage while it
+crawls. Instrumentation is performed via
+[`istanbul-lib-instrument`](https://github.com/istanbuljs/istanbuljs); reports
+are produced by [`nyc`](https://github.com/istanbuljs/nyc).
+
+### How it works
+1. **Request interception (CDP)** — a CDP `Fetch` interceptor is attached to
+   the page. At the *Request* stage it aborts cross-host navigations (same
+   behaviour as the old `setRequestInterception`-based code). At the *Response*
+   stage it rewrites the body of every Script response whose URL is on the
+   target host.
+2. **Instrumentation** — the original JS source is passed through
+   `istanbul-lib-instrument`; the instrumented version is served back to the
+   browser with a patched `Content-Length` and stripped
+   `Content-Encoding` / CSP headers. A sha1 cache avoids re-instrumenting the
+   same file twice.
+3. **Coverage reporting from the browser** — a small snippet is injected via
+   `page.evaluateOnNewDocument`. On `pagehide` / `beforeunload` /
+   `visibilitychange(hidden)` it uses `navigator.sendBeacon` to POST
+   `window.__coverage__` to a local HTTP sink; it also flushes periodically
+   via `fetch`.
+4. **Aggregation** — a Node-side HTTP server receives the beacons and merges
+   them into a single `CoverageMap` (`istanbul-lib-coverage`). On shutdown,
+   the merged map is written to `.nyc_output/coverage-final.json`.
+5. **Reporting** — `npx nyc report` (or `npm run coverage:report`) reads
+   `.nyc_output/` and produces HTML / LCOV / summary reports under
+   `./coverage/`.
+
+### Usage
+```bash
+# Run the scanner with coverage enabled against a local target.
+yurascanner http://localhost:8080/ \
+    --username admin --password admin \
+    --autotask --headless -t 10 \
+    --coverage
+
+# Produce reports.
+npx nyc report                    # text-summary + html + lcov + json-summary
+xdg-open coverage/index.html
+```
+
+Coverage-related flags:
+
+| Flag | Description |
+|------|-------------|
+| `--coverage` | enable JS instrumentation + coverage collection |
+| `--coverage-output <dir>` | output directory (default `.nyc_output`) |
+| `--coverage-port <port>` | TCP port for the local coverage sink (default `9753`) |
+| `--coverage-host <hosts>` | extra hostnames to instrument, comma-separated |
+| `--coverage-verbose` | log every intercepted Script |
+
+> ⚠️ Minified / uglified bundles are still instrumented correctly, but line
+> numbers in the report will point into the minified source. If the target
+> ships source maps and you want the report to resolve back to original
+> sources, set `produceSourceMap: true` in `src/coverage/instrumenter.js`
+> and enable `source-map: true` in `.nycrc.json`.
+
 ## Cite
 ```
 @inproceedings{yurascanner,
