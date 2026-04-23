@@ -1,7 +1,7 @@
 node_modules/
 .env
-output/
+/output/
 
-# istanbul / nyc
-.nyc_output/
-coverage/
+# istanbul / nyc (anchored to the repo root so they do NOT match src/coverage/)
+/.nyc_output/
+/coverage/

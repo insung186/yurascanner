@@ -31,7 +31,12 @@ function buildClientSnippet(endpoint, coverageVariable = '__coverage__', flushIn
         const body = serialize(cov);
         if (!body) return;
         try {
-            const blob = new Blob([body], { type: 'application/json' });
+            // Use a CORS-safelisted content-type ('text/plain') so the request
+            // qualifies as a "simple" CORS request and the browser does NOT
+            // issue a preflight OPTIONS. sendBeacon() has no way to perform a
+            // preflight, so any non-safelisted type would make the beacon
+            // fail silently. The server treats the body as raw JSON anyway.
+            const blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
             if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, blob);
         } catch (_) {}
     }
@@ -46,7 +51,9 @@ function buildClientSnippet(endpoint, coverageVariable = '__coverage__', flushIn
                 method: 'POST',
                 mode: 'no-cors',
                 keepalive: true,
-                headers: { 'Content-Type': 'application/json' },
+                // Same 'simple request' constraint as sendBeacon, so this
+                // never triggers a preflight either.
+                headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
                 body: body,
             }).catch(() => {});
         } catch (_) {}
