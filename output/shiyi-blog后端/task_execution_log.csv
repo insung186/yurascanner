@@ -1,0 +1,15 @@
+taskId;task;startTime;endTime;duration;steps
+0;Reset a forgotten password;00:02:22;00:03:50;00:01:28;0
+1;Log in;00:03:57;00:05:35;00:01:38;0
+2;Log in with an account;00:05:43;00:07:20;00:01:37;0
+3;Log in by scanning a QR code;00:07:27;00:09:34;00:02:07;0
+4;Stay logged in;00:09:40;00:09:58;00:00:17;0
+5;Open the dashboard;00:10:04;00:11:06;00:01:02;0
+6;Open article management;00:11:13;00:11:45;00:00:32;2
+7;Open site management;00:11:52;00:14:10;00:02:18;9
+8;Open message management;00:14:19;00:17:00;00:02:41;4
+9;Open system management;00:17:07;00:17:40;00:00:33;1
+10;Open monitoring center;00:17:46;00:18:13;00:00:26;2
+11;Open system tools;00:18:19;00:20:41;00:02:22;8
+12;Open ShiYi blog;00:20:48;00:23:09;00:02:21;2
+13;Open command palette (Ctrl+K);00:23:15;00:23:36;00:00:20;1

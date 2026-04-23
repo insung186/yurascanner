@@ -1,0 +1,15 @@
+taskId;task;elapsedTime
+0;Reset a forgotten password;00:01:13
+1;Log in;00:01:13
+2;Log in with an account;00:01:13
+3;Log in by scanning a QR code;00:01:13
+4;Stay logged in;00:01:13
+5;Open the dashboard;00:01:52
+6;Open article management;00:01:52
+7;Open site management;00:01:52
+8;Open message management;00:01:52
+9;Open system management;00:01:52
+10;Open monitoring center;00:01:52
+11;Open system tools;00:01:52
+12;Open ShiYi blog;00:01:52
+13;Open command palette (Ctrl+K);00:01:52

@@ -1,0 +1,13 @@
+00:08:07;50;50;http://localhost:3000/
+00:08:07;50;50;http://localhost:3000/archive
+00:08:07;50;50;http://localhost:3000/moments
+00:08:07;50;50;http://localhost:3000/hotSearch
+00:08:07;50;50;http://localhost:3000/photos
+00:08:07;50;50;http://localhost:3000/messages
+00:08:07;50;50;http://localhost:3000/friends
+00:08:07;50;50;http://localhost:3000/about
+00:08:07;50;50;http://localhost:3000/chat
+00:08:11;51;51;http://localhost:3000/post/292
+00:14:34;64;59;http://localhost:3000/chat?
+00:21:42;88;78;http://localhost:3000/tags?tagId=1&tagName=Spring%20Boot
+00:21:42;88;78;http://localhost:3000/tags?tagId=12&tagName=Vue

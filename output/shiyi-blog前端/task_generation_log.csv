@@ -1,0 +1,46 @@
+taskId;task;elapsedTime
+0;Read more;00:01:02
+1;Contact via QQ;00:01:02
+2;Join QQ group;00:01:02
+3;Send email;00:01:02
+4;Connect via WeChat;00:01:02
+5;Start chat;00:01:02
+6;Switch theme;00:01:02
+7;Go to page 1;00:01:02
+8;Download resource software;00:01:02
+9;Open Neat-Admin;00:01:02
+10;Open the blog homepage;00:05:11
+11;Open the homepage;00:05:11
+12;Open the article archive;00:05:11
+13;View the ‘说说’ posts;00:05:11
+14;View hot search results;00:05:11
+15;Open the photo album;00:05:11
+16;Open the message board;00:05:11
+17;View friend links;00:05:11
+18;Read about the site;00:05:11
+19;Search the site;00:05:11
+20;Filter posts by Spring Boot;00:05:11
+21;Filter posts by Vue;00:05:11
+22;View the like count;00:05:11
+23;Share an article;00:05:11
+24;Insert an emoji;00:05:11
+25;Change text color;00:05:11
+26;Bold text;00:05:11
+27;Insert inline code;00:05:11
+28;Insert a code block;00:05:11
+29;Insert a quote;00:05:11
+30;Post a comment;00:05:11
+31;View latest posts;00:05:11
+32;View hottest posts;00:05:11
+33;Reply to a comment;00:05:11
+34;Scroll to top;00:05:11
+35;Go to page 22;00:05:11
+36;Go to page 123;00:05:11
+37;Read the preface;00:05:11
+38;Preview a video;00:05:11
+39;Open the repository;00:05:11
+40;Close the dialog;00:07:07
+41;Recover your password;00:07:07
+42;Log in;00:07:07
+43;Register a new account;00:07:07
+44;Use other login methods;00:07:07
