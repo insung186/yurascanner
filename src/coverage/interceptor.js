@@ -44,6 +44,23 @@ function looksLikeJs(url, responseHeaders) {
 }
 
 /**
+ * Decide whether a URL, even though served as JS, should be skipped for
+ * instrumentation. Dev servers like Vite wrap many non-JS assets (CSS, SFC
+ * style blocks, svg, etc.) in tiny JS modules, and ship third-party code
+ * under /node_modules/ or /@id/ / /@vite/ / /@fs/. Instrumenting these
+ * balloons response sizes (measured: element-plus 2.2MB -> 9.7MB) and
+ * produces noise, without contributing to meaningful coverage of the app
+ * under test.
+ */
+function isExcluded(url, patterns) {
+    if (!patterns || patterns.length === 0) return false;
+    for (const re of patterns) {
+        if (re.test(url)) return true;
+    }
+    return false;
+}
+
+/**
  * Attach a CDP-based request/response interceptor to a page.
  *
  * @param {import('puppeteer').Page} page
@@ -52,6 +69,7 @@ function looksLikeJs(url, responseHeaders) {
  *   instrumenter: import('./instrumenter').JsInstrumenter,
  *   skipUrlPrefix?: string,
  *   restrictCrossHostNavigation?: boolean,
+ *   excludePatterns?: RegExp[],
  *   verbose?: boolean,
  * }} opts
  * @returns {Promise<{cdp: import('puppeteer').CDPSession, detach: () => Promise<void>}>}
@@ -62,6 +80,7 @@ async function attachFetchInterceptor(page, opts) {
         instrumenter,
         skipUrlPrefix,
         restrictCrossHostNavigation = true,
+        excludePatterns = [],
         verbose = false,
     } = opts;
 
@@ -100,6 +119,7 @@ async function attachFetchInterceptor(page, opts) {
                 hostnames,
                 instrumenter,
                 skipUrlPrefix,
+                excludePatterns,
                 verbose,
             });
         } catch (err) {
@@ -153,7 +173,7 @@ async function handleRequestStage(cdp, event, ctx) {
 
 async function handleResponseStage(cdp, event, ctx) {
     const { requestId, request, responseStatusCode, responseHeaders } = event;
-    const { hostnames, instrumenter, skipUrlPrefix, verbose } = ctx;
+    const { hostnames, instrumenter, skipUrlPrefix, excludePatterns, verbose } = ctx;
 
     // Never touch our coverage sink.
     if (skipUrlPrefix && request.url.startsWith(skipUrlPrefix)) {
@@ -165,6 +185,13 @@ async function handleResponseStage(cdp, event, ctx) {
         return cdp.send('Fetch.continueResponse', { requestId });
     }
     if (!looksLikeJs(request.url, responseHeaders)) {
+        return cdp.send('Fetch.continueResponse', { requestId });
+    }
+    // Skip exclude-listed URLs (CSS-as-JS modules, /node_modules/*, /@vite/*, etc.).
+    if (isExcluded(request.url, excludePatterns)) {
+        if (verbose) {
+            console.log(debugColor('[coverage] skip (excluded)'), request.url);
+        }
         return cdp.send('Fetch.continueResponse', { requestId });
     }
     // Skip non-2xx responses (redirects, errors).
@@ -224,4 +251,4 @@ function stripQuery(url) {
     return i >= 0 ? url.substring(0, i) : url;
 }
 
-module.exports = { attachFetchInterceptor, isSameHost, looksLikeJs };
+module.exports = { attachFetchInterceptor, isSameHost, looksLikeJs, isExcluded };

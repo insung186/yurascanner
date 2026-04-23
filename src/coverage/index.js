@@ -21,6 +21,29 @@ const { buildClientSnippet } = require('./client-snippet');
 const infoColor = chalk.bold.hex('#ff5f15');
 
 /**
+ * URLs that our CDP interceptor should never instrument, even when they come
+ * back with a JavaScript Content-Type. Keeping this short and conservative:
+ * it should only exclude things that are clearly *not* application code.
+ *
+ *  - `**\/.css / .scss / .sass / .less` etc. — Vite wraps CSS imports into
+ *     tiny JS modules (`export default "...css..."`), but they are not logic
+ *     and instrumenting them bloats responses dramatically.
+ *  - Vue SFC `<style>` blocks served as `?vue&type=style&...` JS modules.
+ *  - `/node_modules/**` — third-party code; shouldn't count towards app
+ *     coverage, and the pre-bundled chunks Vite ships here (element-plus,
+ *     axios, etc.) can grow 3-5× when instrumented.
+ *  - `/@vite/*`, `/@id/*`, `/@fs/*` — Vite's own infrastructure modules.
+ */
+const DEFAULT_EXCLUDE_PATTERNS = [
+    /\.(css|scss|sass|less|styl|stylus)(\?.*)?$/i,
+    /\.vue\?[^#]*\btype=style\b/i,
+    /\/node_modules\//,
+    /\/@vite\//,
+    /\/@id\//,
+    /\/@fs\//,
+];
+
+/**
  * @param {import('puppeteer').Browser} browser
  * @param {import('puppeteer').Page} page
  * @param {{
@@ -30,6 +53,8 @@ const infoColor = chalk.bold.hex('#ff5f15');
  *   restrictCrossHostNavigation?: boolean,
  *   port?: number,
  *   verbose?: boolean,
+ *   excludePatterns?: RegExp[],
+ *   extraExcludePatterns?: RegExp[],
  * }} opts
  */
 async function setupCoverage(browser, page, opts) {
@@ -40,7 +65,14 @@ async function setupCoverage(browser, page, opts) {
         restrictCrossHostNavigation = true,
         port = 9753,
         verbose = false,
+        // If caller passes `excludePatterns`, they REPLACE the defaults.
+        // If caller passes `extraExcludePatterns`, they are APPENDED to defaults.
+        excludePatterns = null,
+        extraExcludePatterns = [],
     } = opts;
+
+    const effectiveExcludePatterns = (excludePatterns || DEFAULT_EXCLUDE_PATTERNS)
+        .concat(extraExcludePatterns);
 
     const hostnames = Array.from(new Set([new URL(startUrl).hostname, ...extraHostnames]));
 
@@ -59,6 +91,12 @@ async function setupCoverage(browser, page, opts) {
         `[coverage] enabled for hosts [${hostnames.join(', ')}] ` +
         `-> endpoint ${endpoint}, output dir ${outputDir}`
     ));
+    if (verbose) {
+        console.log(infoColor(
+            `[coverage] exclude patterns (${effectiveExcludePatterns.length}): ` +
+            effectiveExcludePatterns.map(r => r.toString()).join('  ')
+        ));
+    }
 
     // Per-page interceptor registry so we can clean them up later.
     const attached = new Map(); // page -> { detach }
@@ -75,6 +113,7 @@ async function setupCoverage(browser, page, opts) {
             instrumenter,
             skipUrlPrefix,
             restrictCrossHostNavigation,
+            excludePatterns: effectiveExcludePatterns,
             verbose,
         });
 
@@ -131,4 +170,4 @@ async function setupCoverage(browser, page, opts) {
     };
 }
 
-module.exports = { setupCoverage };
+module.exports = { setupCoverage, DEFAULT_EXCLUDE_PATTERNS };

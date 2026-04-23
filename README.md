@@ -140,7 +140,14 @@ Coverage-related flags:
 | `--coverage-output <dir>` | output directory (default `.nyc_output`) |
 | `--coverage-port <port>` | TCP port for the local coverage sink (default `9753`) |
 | `--coverage-host <hosts>` | extra hostnames to instrument, comma-separated |
-| `--coverage-verbose` | log every intercepted Script |
+| `--coverage-exclude <patterns>` | extra regex patterns to skip, comma-separated (OR'd with defaults) |
+| `--coverage-no-default-excludes` | disable the built-in skip list (CSS, `/node_modules/`, `/@vite/`, `/@id/`, `/@fs/`) |
+| `--coverage-verbose` | log every intercepted Script (and every skipped one) |
+
+> By default, the CDP interceptor skips CSS-as-JS modules, `/node_modules/*`,
+> and Vite's internal infrastructure (`/@vite/*`, `/@id/*`, `/@fs/*`). This
+> keeps coverage reports focused on application code and avoids blowing up
+> dev-server response sizes 3-5×.
 
 > ⚠️ Minified / uglified bundles are still instrumented correctly, but line
 > numbers in the report will point into the minified source. If the target

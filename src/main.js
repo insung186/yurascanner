@@ -38,6 +38,8 @@ const MainModule = require('./modules/main-module'),
         .option('--coverage-output <dir>', 'output directory for coverage data', '.nyc_output')
         .option('--coverage-port <port>', 'TCP port for the local coverage sink', '9753')
         .option('--coverage-host <hosts>', 'extra hostnames to instrument (comma-separated)')
+        .option('--coverage-exclude <patterns>', 'extra regex patterns to skip (comma-separated), applied ON TOP of the built-in defaults')
+        .option('--coverage-no-default-excludes', 'disable the built-in exclude defaults (CSS, /node_modules/, /@vite/, ...)')
         .option('--coverage-verbose', 'verbose logging of coverage interception')
         .parse();
 
@@ -111,6 +113,20 @@ const MainModule = require('./modules/main-module'),
         const extraHostnames = (program.opts().coverageHost || '')
             .split(',').map(s => s.trim()).filter(Boolean);
 
+        // Parse extra regex patterns to exclude. Each comma-separated chunk
+        // is compiled as a case-insensitive RegExp. Invalid patterns are
+        // reported and then skipped.
+        const extraExcludePatterns = (program.opts().coverageExclude || '')
+            .split(',').map(s => s.trim()).filter(Boolean)
+            .map(p => {
+                try { return new RegExp(p, 'i'); }
+                catch (e) {
+                    console.warn(`[coverage] ignoring invalid --coverage-exclude pattern ${JSON.stringify(p)}: ${e.message}`);
+                    return null;
+                }
+            })
+            .filter(Boolean);
+
         coverage = await setupCoverage(browser, page, {
             startUrl,
             outputDir: program.opts().coverageOutput,
@@ -118,6 +134,9 @@ const MainModule = require('./modules/main-module'),
             port: Number(program.opts().coveragePort),
             verbose: Boolean(program.opts().coverageVerbose),
             restrictCrossHostNavigation: true,
+            // null -> keep built-in defaults; [] -> disable them.
+            excludePatterns: program.opts().coverageNoDefaultExcludes ? [] : null,
+            extraExcludePatterns,
         });
 
         // Tell the page wrapper to skip its own setRequestInterception (the
