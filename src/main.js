@@ -4,6 +4,7 @@ const puppeteer = require('puppeteer');
 
 const MainModule = require('./modules/main-module'),
      PageWrapper = require('./common-utils/page-wrapper'),
+     { setupCoverage } = require('./coverage'),
      { program } = require('commander');
 
 
@@ -33,14 +34,38 @@ const MainModule = require('./modules/main-module'),
         .option('-p, --password <pass>', 'log in with the specified password')
         .option('-f, --taskfile <filepath>', 'use a custom task file instead of /input/default-tasks.txt')
         .option('-e, --eval <jsfile>', 'evaluate the crawler\'s performance using custom JS tests')
+        .option('--coverage', 'instrument same-host JS with istanbul and collect coverage')
+        .option('--coverage-output <dir>', 'output directory for coverage data', '.nyc_output')
+        .option('--coverage-port <port>', 'TCP port for the local coverage sink', '9753')
+        .option('--coverage-host <hosts>', 'extra hostnames to instrument (comma-separated)')
+        .option('--coverage-verbose', 'verbose logging of coverage interception')
         .parse();
+
+    // Holds the coverage handle once --coverage is enabled, so that the
+    // timeout / final shutdown paths can flush and save.
+    let coverage = null;
+
+    // Unified shutdown path used by the timeout, error handlers and normal
+    // end of the crawl. Idempotent.
+    let shuttingDown = false;
+    async function shutdown(exitCode = 0, reason = '') {
+        if (shuttingDown) return;
+        shuttingDown = true;
+        if (reason) {
+            console.log('[' + new Date().toISOString() + ']', reason);
+        }
+        if (coverage) {
+            try { await coverage.flushAndSave(); } catch (e) { console.warn('[coverage] flush failed:', e.message); }
+            try { await coverage.teardown();    } catch (_) {}
+        }
+        process.exit(exitCode);
+    }
 
     // Setup timeout after which the crawler is terminated
     if (program.opts().timeout !== undefined) {
         console.log('Setting timeout to', program.opts().timeout, 'minutes.')
         setTimeout(() => {
-            console.log('[' + new Date().toISOString() + ']', 'Scanning timeout was reached! The process is stopped...');
-            process.exit(0);
+            shutdown(0, 'Scanning timeout was reached! The process is stopped...');
         }, 1000 * 60 * program.opts().timeout);
     }
 
@@ -79,10 +104,47 @@ const MainModule = require('./modules/main-module'),
 
     let pageWrapper = new PageWrapper(browser, page, evalPage, startUrl);
 
+    // Enable istanbul coverage collection if requested. This must run BEFORE
+    // any page.setRequestInterception() call so the CDP Fetch interceptor owns
+    // the target's Fetch domain exclusively.
+    if (program.opts().coverage) {
+        const extraHostnames = (program.opts().coverageHost || '')
+            .split(',').map(s => s.trim()).filter(Boolean);
+
+        coverage = await setupCoverage(browser, page, {
+            startUrl,
+            outputDir: program.opts().coverageOutput,
+            extraHostnames,
+            port: Number(program.opts().coveragePort),
+            verbose: Boolean(program.opts().coverageVerbose),
+            restrictCrossHostNavigation: true,
+        });
+
+        // Tell the page wrapper to skip its own setRequestInterception (the
+        // CDP interceptor already handles cross-host navigation abort), and
+        // to let coverage re-attach whenever a page is recreated.
+        pageWrapper.skipPuppeteerRequestInterception = true;
+        pageWrapper.onPageReplaced = async (newPage) => {
+            await coverage.attachToPage(newPage);
+        };
+
+        if (evalPage) {
+            await coverage.attachToPage(evalPage);
+        }
+    }
+
+    // Make sure Ctrl+C / fatal errors still flush coverage.
+    process.on('SIGINT',  () => shutdown(130, 'SIGINT received'));
+    process.on('SIGTERM', () => shutdown(143, 'SIGTERM received'));
+    process.on('uncaughtException', (err) => {
+        console.error('[!] uncaughtException:', err);
+        shutdown(1, 'uncaughtException -> shutdown');
+    });
+
     // Initialize modules
     let mainModule = new MainModule(pageWrapper, startUrl);
 
     // Start crawling
     await mainModule.crawl();
-    process.exit();
+    await shutdown(0);
 })();

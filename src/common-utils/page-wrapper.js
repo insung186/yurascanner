@@ -20,6 +20,17 @@ class PageWrapper {
 
         this.trace = [];
         this.traceRecording = false;
+
+        // Optional callback invoked whenever `this.page` is replaced (e.g. after
+        // a recovery in `goto`). Used by the coverage module to re-attach its
+        // CDP interceptor and re-inject the client-side snippet onto the new page.
+        this.onPageReplaced = null;
+
+        // When the coverage module takes over request interception via CDP,
+        // the old puppeteer-level `setRequestInterception` would conflict with
+        // it (both enable the Fetch domain on the same target). In that case
+        // the scanner must skip `restrictNavigationToSameHost`.
+        this.skipPuppeteerRequestInterception = false;
     }
 
     async addBlackWidowScripts() {
@@ -40,6 +51,12 @@ class PageWrapper {
     }
 
     async restrictNavigationToSameHost() {
+        // The coverage module installs a CDP Fetch interceptor that already
+        // aborts cross-host navigations. Enabling puppeteer's own request
+        // interception on top would conflict, so we just skip it here.
+        if (this.skipPuppeteerRequestInterception) {
+            return;
+        }
         this.page.on('request', req => {
             let isSameHost = util.checkUrlHostname(req.url(), this.hostname);
             if (req.isNavigationRequest() && !isSameHost) {
@@ -74,6 +91,16 @@ class PageWrapper {
                 const page = await target.page();
                 if (page) page.close();
             });
+            // Let the coverage module re-attach its CDP interceptor +
+            // re-inject the client snippet onto the freshly created page
+            // before we start restricting navigation / navigating.
+            if (typeof this.onPageReplaced === 'function') {
+                try {
+                    await this.onPageReplaced(this.page);
+                } catch (e) {
+                    console.log(errorColor('[!] onPageReplaced hook failed:', e));
+                }
+            }
             await this.restrictNavigationToSameHost();
             console.log(errorColor('[!] Recreated page'));
         }
