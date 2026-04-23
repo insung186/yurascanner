@@ -9,11 +9,16 @@
     "dedent-js": "^1.0.1",
     "dotenv": "^16.0.3",
     "gpt-tokenizer": "^2.1.1",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-instrument": "^6.0.3",
     "jimp": "^0.22.10",
     "openai": "^4.19.0",
     "puppeteer": "^20.5.0"
   },
   "bin": {
     "yurascanner": "./src/main.js"
+  },
+  "devDependencies": {
+    "nyc": "^15.1.0"
   }
 }
