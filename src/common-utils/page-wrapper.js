@@ -31,6 +31,16 @@ class PageWrapper {
         // it (both enable the Fetch domain on the same target). In that case
         // the scanner must skip `restrictNavigationToSameHost`.
         this.skipPuppeteerRequestInterception = false;
+
+        // Cross-host resource policy. Cross-host NAVIGATIONS (Document) are
+        // always aborted; these two flags only affect sub-resources:
+        //   - scripts are aborted by default because an unreachable external
+        //     <script src> pins window.onload and makes `goto` time out;
+        //     set `allowCrossHostScripts = true` to opt back in.
+        //   - images are allowed by default (they don't block load for long);
+        //     set `blockCrossHostImages = true` to also abort them.
+        this.allowCrossHostScripts = false;
+        this.blockCrossHostImages = false;
     }
 
     async addBlackWidowScripts() {
@@ -61,12 +71,17 @@ class PageWrapper {
             const isSameHost = util.checkUrlHostname(req.url(), this.hostname);
             if (!isSameHost) {
                 const rt = req.resourceType();
-                // Abort cross-host navigations AND cross-host scripts.
-                // A synchronous <script src="https://external/..."> that is
-                // unreachable/slow keeps window.onload pending for tens of
-                // seconds, which in turn makes `page.goto` hit its timeout
-                // even when the app itself is fine.
-                if (req.isNavigationRequest() || rt === 'script') {
+                // Navigations to other hosts: ALWAYS aborted.
+                // Scripts: aborted by default (a synchronous external <script>
+                //   that is slow/unreachable pins window.onload), unless the
+                //   user opts in via `--allow-cross-host-scripts`.
+                // Images: allowed by default, aborted only on user opt-in
+                //   via `--block-cross-host-images`.
+                const shouldAbort =
+                    req.isNavigationRequest()
+                    || (rt === 'script' && !this.allowCrossHostScripts)
+                    || (rt === 'image' && this.blockCrossHostImages);
+                if (shouldAbort) {
                     console.log(infoColor('Abort cross-host', rt || 'document', 'request to', req.url()));
                     return req.abort('aborted');
                 }

@@ -69,6 +69,8 @@ function isExcluded(url, patterns) {
  *   instrumenter: import('./instrumenter').JsInstrumenter,
  *   skipUrlPrefix?: string,
  *   restrictCrossHostNavigation?: boolean,
+ *   allowCrossHostScripts?: boolean,
+ *   blockCrossHostImages?: boolean,
  *   excludePatterns?: RegExp[],
  *   verbose?: boolean,
  * }} opts
@@ -80,6 +82,8 @@ async function attachFetchInterceptor(page, opts) {
         instrumenter,
         skipUrlPrefix,
         restrictCrossHostNavigation = true,
+        allowCrossHostScripts = false,
+        blockCrossHostImages = false,
         excludePatterns = [],
         verbose = false,
     } = opts;
@@ -111,6 +115,8 @@ async function attachFetchInterceptor(page, opts) {
                 return await handleRequestStage(cdp, event, {
                     hostnames,
                     restrictCrossHostNavigation,
+                    allowCrossHostScripts,
+                    blockCrossHostImages,
                     skipUrlPrefix,
                     verbose,
                 });
@@ -150,24 +156,36 @@ async function attachFetchInterceptor(page, opts) {
 
 async function handleRequestStage(cdp, event, ctx) {
     const { requestId, request, resourceType } = event;
-    const { hostnames, restrictCrossHostNavigation, skipUrlPrefix, verbose } = ctx;
+    const {
+        hostnames,
+        restrictCrossHostNavigation,
+        allowCrossHostScripts,
+        blockCrossHostImages,
+        skipUrlPrefix,
+        verbose,
+    } = ctx;
 
     // Never touch traffic to our own coverage sink.
     if (skipUrlPrefix && request.url.startsWith(skipUrlPrefix)) {
         return cdp.send('Fetch.continueRequest', { requestId });
     }
 
-    // Replicate the behaviour of the old `restrictNavigationToSameHost`,
-    // but also abort cross-host SCRIPTS. A synchronous <script src> to an
-    // unreachable external host keeps window.onload pending for tens of
-    // seconds; aborting it up front lets DOMContentLoaded fire promptly.
-    if (restrictCrossHostNavigation
-        && (resourceType === 'Document' || resourceType === 'Script')
-        && !isSameHost(request.url, hostnames)) {
-        if (verbose) {
-            console.log(infoColor('[coverage] abort cross-host', resourceType, 'to'), request.url);
+    // Cross-host policy (kept in sync with PageWrapper.restrictNavigationToSameHost):
+    //   - Document (navigation): always aborted when restriction is enabled.
+    //   - Script: aborted by default so unreachable external <script src>
+    //     can't pin window.onload; user opt-in via `--allow-cross-host-scripts`.
+    //   - Image: allowed by default; user opt-in via `--block-cross-host-images`.
+    if (restrictCrossHostNavigation && !isSameHost(request.url, hostnames)) {
+        const shouldAbort =
+            resourceType === 'Document'
+            || (resourceType === 'Script' && !allowCrossHostScripts)
+            || (resourceType === 'Image' && blockCrossHostImages);
+        if (shouldAbort) {
+            if (verbose) {
+                console.log(infoColor('[coverage] abort cross-host', resourceType, 'to'), request.url);
+            }
+            return cdp.send('Fetch.failRequest', { requestId, errorReason: 'Aborted' });
         }
-        return cdp.send('Fetch.failRequest', { requestId, errorReason: 'Aborted' });
     }
 
     return cdp.send('Fetch.continueRequest', { requestId });

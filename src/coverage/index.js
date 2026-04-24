@@ -51,6 +51,8 @@ const DEFAULT_EXCLUDE_PATTERNS = [
  *   outputDir?: string,
  *   extraHostnames?: string[],
  *   restrictCrossHostNavigation?: boolean,
+ *   allowCrossHostScripts?: boolean,
+ *   blockCrossHostImages?: boolean,
  *   port?: number,
  *   verbose?: boolean,
  *   excludePatterns?: RegExp[],
@@ -63,6 +65,8 @@ async function setupCoverage(browser, page, opts) {
         outputDir = path.resolve(process.cwd(), '.nyc_output'),
         extraHostnames = [],
         restrictCrossHostNavigation = true,
+        allowCrossHostScripts = false,
+        blockCrossHostImages = false,
         port = 9753,
         verbose = false,
         // If caller passes `excludePatterns`, they REPLACE the defaults.
@@ -113,6 +117,8 @@ async function setupCoverage(browser, page, opts) {
             instrumenter,
             skipUrlPrefix,
             restrictCrossHostNavigation,
+            allowCrossHostScripts,
+            blockCrossHostImages,
             excludePatterns: effectiveExcludePatterns,
             verbose,
         });

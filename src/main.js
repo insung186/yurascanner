@@ -134,6 +134,8 @@ const MainModule = require('./modules/main-module'),
             port: Number(program.opts().coveragePort),
             verbose: Boolean(program.opts().coverageVerbose),
             restrictCrossHostNavigation: true,
+            allowCrossHostScripts: Boolean(program.opts().allowCrossHostScripts),
+            blockCrossHostImages: Boolean(program.opts().blockCrossHostImages),
             // null -> keep built-in defaults; [] -> disable them.
             excludePatterns: program.opts().coverageNoDefaultExcludes ? [] : null,
             extraExcludePatterns,
