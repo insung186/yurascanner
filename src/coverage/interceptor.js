@@ -157,13 +157,15 @@ async function handleRequestStage(cdp, event, ctx) {
         return cdp.send('Fetch.continueRequest', { requestId });
     }
 
-    // Replicate the behaviour of the old `restrictNavigationToSameHost`:
-    // abort top-level navigations that would leave the target host.
+    // Replicate the behaviour of the old `restrictNavigationToSameHost`,
+    // but also abort cross-host SCRIPTS. A synchronous <script src> to an
+    // unreachable external host keeps window.onload pending for tens of
+    // seconds; aborting it up front lets DOMContentLoaded fire promptly.
     if (restrictCrossHostNavigation
-        && resourceType === 'Document'
+        && (resourceType === 'Document' || resourceType === 'Script')
         && !isSameHost(request.url, hostnames)) {
         if (verbose) {
-            console.log(infoColor('[coverage] abort cross-host navigation to'), request.url);
+            console.log(infoColor('[coverage] abort cross-host', resourceType, 'to'), request.url);
         }
         return cdp.send('Fetch.failRequest', { requestId, errorReason: 'Aborted' });
     }

@@ -58,13 +58,20 @@ class PageWrapper {
             return;
         }
         this.page.on('request', req => {
-            let isSameHost = util.checkUrlHostname(req.url(), this.hostname);
-            if (req.isNavigationRequest() && !isSameHost) {
-                console.log(infoColor('Abort cross-host navigation request to', req.url()));
-                req.abort('aborted');
-            } else {
-                req.continue();
+            const isSameHost = util.checkUrlHostname(req.url(), this.hostname);
+            if (!isSameHost) {
+                const rt = req.resourceType();
+                // Abort cross-host navigations AND cross-host scripts.
+                // A synchronous <script src="https://external/..."> that is
+                // unreachable/slow keeps window.onload pending for tens of
+                // seconds, which in turn makes `page.goto` hit its timeout
+                // even when the app itself is fine.
+                if (req.isNavigationRequest() || rt === 'script') {
+                    console.log(infoColor('Abort cross-host', rt || 'document', 'request to', req.url()));
+                    return req.abort('aborted');
+                }
             }
+            req.continue();
         });
         await this.page.setRequestInterception(true);
     }
@@ -78,8 +85,14 @@ class PageWrapper {
     }
 
     async goto(url) {
+        // `waitUntil: 'domcontentloaded'` + a 60s cap prevent us from hanging
+        // on targets whose index.html pulls unreachable third-party scripts
+        // (e.g. analytics/CDN) -- those keep `load` pending but do NOT block
+        // DOMContentLoaded once their <script> tags are aborted by
+        // `restrictNavigationToSameHost`.
+        const gotoOpts = { waitUntil: 'domcontentloaded', timeout: 60000 };
         try {
-            await this.page.goto(url);
+            await this.page.goto(url, gotoOpts);
             return;
         } catch (error) {
             console.log(errorColor('[!] Got error when going to', url, error));
@@ -104,7 +117,7 @@ class PageWrapper {
             await this.restrictNavigationToSameHost();
             console.log(errorColor('[!] Recreated page'));
         }
-        await this.page.goto(url);
+        await this.page.goto(url, gotoOpts);
     }
 
     getUrl() {
