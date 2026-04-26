@@ -25,6 +25,7 @@ class PageWrapper {
         // a recovery in `goto`). Used by the coverage module to re-attach its
         // CDP interceptor and re-inject the client-side snippet onto the new page.
         this.onPageReplaced = null;
+        this.onCoverageFlush = null;
 
         // When the coverage module takes over request interception via CDP,
         // the old puppeteer-level `setRequestInterception` would conflict with
@@ -100,6 +101,7 @@ class PageWrapper {
     }
 
     async goto(url) {
+        await this.flushCoverage();
         // `waitUntil: 'domcontentloaded'` + a 60s cap prevent us from hanging
         // on targets whose index.html pulls unreachable third-party scripts
         // (e.g. analytics/CDN) -- those keep `load` pending but do NOT block
@@ -108,9 +110,11 @@ class PageWrapper {
         const gotoOpts = { waitUntil: 'domcontentloaded', timeout: 60000 };
         try {
             await this.page.goto(url, gotoOpts);
+            await this.flushCoverage();
             return;
         } catch (error) {
             console.log(errorColor('[!] Got error when going to', url, error));
+            await this.flushCoverage();
             await this.page.close();
             this.browser.off('targetcreated');
             this.page = await this.browser.newPage();
@@ -133,6 +137,7 @@ class PageWrapper {
             console.log(errorColor('[!] Recreated page'));
         }
         await this.page.goto(url, gotoOpts);
+        await this.flushCoverage();
     }
 
     getUrl() {
@@ -146,14 +151,17 @@ class PageWrapper {
     async typeElement(element, text) {
         await this.recordType(element, text);
         await element.type(text);
+        await this.flushCoverage();
     }
     async clickElementNoNavigation(element) {
         await this.recordClickNoNavigation(element);
         await element.click();
+        await this.flushCoverage();
     }
 
     async clickElement(element) {
         await this.recordClick(element);
+        await this.flushCoverage();
         // Rewrite anchor tags that are supposed to be opened in a new tab
         try {
             let rewroteTarget = await element.evaluate((el) => {
@@ -178,12 +186,15 @@ class PageWrapper {
             if (program.opts().orangehrmFix) {
                 await this.page.waitForSelector('[class="oxd-layout"]', {timeout: 2000});
             }
+            await this.flushCoverage();
             return true;
         } catch (error) {
             if (error.name !== 'TimeoutError') {
                 console.log(errorColor('[!] An error occurred while clicking the element:\n' + error));
+                await this.flushCoverage();
                 return false;
             } else {
+                await this.flushCoverage();
                 return true;
             }
         }
@@ -379,6 +390,7 @@ class PageWrapper {
 
     async submitForm(form) {
         await this.recordFormSubmission(form);
+        await this.flushCoverage();
         let submitButton = await this.page.evaluateHandle((form) => {
             let submitButton;
             if (form === undefined) {
@@ -415,6 +427,7 @@ class PageWrapper {
                 }
             }
         }
+        await this.flushCoverage();
     }
 
 
@@ -631,6 +644,13 @@ class PageWrapper {
         }
         let xpath = await this.getXPath(element);
         this.trace.push(['submit_form', xpath]);
+    }
+
+    async flushCoverage() {
+        if (typeof this.onCoverageFlush !== 'function') return;
+        try {
+            await this.onCoverageFlush();
+        } catch (_) {}
     }
 }
 

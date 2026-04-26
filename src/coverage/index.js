@@ -131,19 +131,24 @@ async function setupCoverage(browser, page, opts) {
 
     await attachToPage(page);
 
+    async function flushFromPages() {
+        for (const p of attached.keys()) {
+            try {
+                if (typeof p.isClosed === 'function' && p.isClosed()) continue;
+                const cov = await p.evaluate((v) => {
+                    try { return window[v]; } catch (_) { return undefined; }
+                }, COVERAGE_VARIABLE);
+                if (cov) collector.add(cov);
+            } catch (_) {}
+        }
+    }
+
     // Persist coverage to disk.
     async function flushAndSave(filename = 'coverage-final.json') {
         // Try to grab whatever is currently in the live page(s) one last time
         // before we tear things down — sendBeacon on pagehide will have fired
         // at navigation boundaries but not when the process exits cleanly.
-        for (const p of attached.keys()) {
-            try {
-                const cov = await p.evaluate((v) => {
-                    try { return window[v]; } catch (_) { return undefined; }
-                }, COVERAGE_VARIABLE);
-                if (cov) collector.add(cov);
-            } catch (_) { /* page may already be gone */ }
-        }
+        await flushFromPages();
 
         const outPath = collector.save(filename);
         const sum = collector.summary();
@@ -167,6 +172,7 @@ async function setupCoverage(browser, page, opts) {
 
     return {
         attachToPage,
+        flushFromPages,
         flushAndSave,
         teardown,
         get collector() { return collector; },

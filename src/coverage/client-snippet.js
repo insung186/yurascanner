@@ -14,60 +14,135 @@ function buildClientSnippet(endpoint, coverageVariable = '__coverage__', flushIn
     const ENDPOINT = ${JSON.stringify(endpoint)};
     const VAR = ${JSON.stringify(coverageVariable)};
     const FLUSH_MS = ${flushIntervalMs};
+    const FETCH_BATCH_BYTES = 512 * 1024;
+    const BEACON_BATCH_BYTES = 60 * 1024;
     if (window.__ys_coverage_installed__) return;
     window.__ys_coverage_installed__ = true;
+    const sentSignatures = new Map();
 
     function getCov() {
         try { return window[VAR]; } catch (_) { return undefined; }
     }
 
-    function serialize(cov) {
-        try { return JSON.stringify(cov); } catch (_) { return null; }
+    function signature(fileCoverage) {
+        try {
+            return JSON.stringify({
+                s: fileCoverage && fileCoverage.s,
+                f: fileCoverage && fileCoverage.f,
+                b: fileCoverage && fileCoverage.b,
+            });
+        } catch (_) {
+            return String(Date.now());
+        }
     }
 
-    function sendBeacon() {
+    function changedEntries(force) {
         const cov = getCov();
-        if (!cov) return;
-        const body = serialize(cov);
-        if (!body) return;
-        try {
-            // Use a CORS-safelisted content-type ('text/plain') so the request
-            // qualifies as a "simple" CORS request and the browser does NOT
-            // issue a preflight OPTIONS. sendBeacon() has no way to perform a
-            // preflight, so any non-safelisted type would make the beacon
-            // fail silently. The server treats the body as raw JSON anyway.
-            const blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
-            if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, blob);
-        } catch (_) {}
+        if (!cov || typeof cov !== 'object') return [];
+        const entries = [];
+        for (const key of Object.keys(cov)) {
+            const fileCoverage = cov[key];
+            const sig = signature(fileCoverage);
+            if (force || sentSignatures.get(key) !== sig) {
+                entries.push([key, fileCoverage, sig]);
+            }
+        }
+        return entries;
     }
 
-    function sendFetch() {
-        const cov = getCov();
-        if (!cov) return;
-        const body = serialize(cov);
-        if (!body) return;
-        try {
-            fetch(ENDPOINT, {
+    function byteLength(value) {
+        try { return new Blob([value]).size; } catch (_) { return value.length; }
+    }
+
+    function batches(entries, maxBytes) {
+        const result = [];
+        let current = {};
+        let currentMeta = [];
+        for (const entry of entries) {
+            const key = entry[0];
+            const fileCoverage = entry[1];
+            let candidate = Object.assign({}, current, { [key]: fileCoverage });
+            let body = JSON.stringify(candidate);
+            if (currentMeta.length > 0 && byteLength(body) > maxBytes) {
+                result.push({ body: JSON.stringify(current), meta: currentMeta });
+                current = { [key]: fileCoverage };
+                currentMeta = [entry];
+                continue;
+            }
+            current = candidate;
+            currentMeta.push(entry);
+        }
+        if (currentMeta.length > 0) {
+            result.push({ body: JSON.stringify(current), meta: currentMeta });
+        }
+        return result;
+    }
+
+    function markSent(meta) {
+        for (const entry of meta) {
+            sentSignatures.set(entry[0], entry[2]);
+        }
+    }
+
+    function sendBeaconFlush(force) {
+        const entries = changedEntries(force);
+        if (entries.length === 0) return 0;
+        let sent = 0;
+        for (const batch of batches(entries, BEACON_BATCH_BYTES)) {
+            const blob = new Blob([batch.body], { type: 'text/plain;charset=UTF-8' });
+            let ok = false;
+            try {
+                ok = !!(navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, blob));
+            } catch (_) {}
+            if (ok) {
+                sent++;
+            }
+        }
+        return sent;
+    }
+
+    async function sendFetchFlush(force) {
+        const entries = changedEntries(force);
+        if (entries.length === 0) return { sent: 0 };
+        let sent = 0;
+        for (const batch of batches(entries, FETCH_BATCH_BYTES)) {
+            const response = await fetch(ENDPOINT, {
                 method: 'POST',
-                mode: 'no-cors',
-                keepalive: true,
-                // Same 'simple request' constraint as sendBeacon, so this
-                // never triggers a preflight either.
+                mode: 'cors',
                 headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-                body: body,
-            }).catch(() => {});
-        } catch (_) {}
+                body: batch.body,
+            });
+            if (!response.ok) {
+                throw new Error('coverage upload failed: HTTP ' + response.status);
+            }
+            sent++;
+            markSent(batch.meta);
+        }
+        return { sent };
     }
+
+    window.__ys_flush_coverage__ = function(force) {
+        try {
+            return sendFetchFlush(!!force);
+        } catch (err) {
+            window.__ys_coverage_last_error__ = err && err.message || String(err);
+            return Promise.resolve({ sent: 0, error: window.__ys_coverage_last_error__ });
+        }
+    };
 
     // Flush on navigation / tab hide / unload.
-    window.addEventListener('pagehide', sendBeacon, { capture: true });
-    window.addEventListener('beforeunload', sendBeacon, { capture: true });
+    window.addEventListener('pagehide', () => sendBeaconFlush(false), { capture: true });
+    window.addEventListener('beforeunload', () => sendBeaconFlush(false), { capture: true });
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') sendBeacon();
+        if (document.visibilityState === 'hidden') sendBeaconFlush(false);
     }, { capture: true });
 
     // Periodic flush so long-lived pages do not lose data.
-    setInterval(sendFetch, FLUSH_MS);
+    setInterval(() => {
+        window.__ys_flush_coverage__(false).catch((err) => {
+            window.__ys_coverage_last_error__ = err && err.message || String(err);
+        });
+    }, FLUSH_MS);
 })();`;
 }
 

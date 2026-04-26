@@ -148,6 +148,9 @@ const MainModule = require('./modules/main-module'),
         pageWrapper.onPageReplaced = async (newPage) => {
             await coverage.attachToPage(newPage);
         };
+        pageWrapper.onCoverageFlush = async () => {
+            await coverage.flushFromPages();
+        };
 
         if (evalPage) {
             await coverage.attachToPage(evalPage);

@@ -20,6 +20,7 @@
   },
   "scripts": {
     "coverage:report": "nyc report",
+    "coverage:full-source": "node src/coverage/full-source-summary.js",
     "coverage:clean": "rm -rf .nyc_output coverage"
   },
   "devDependencies": {
