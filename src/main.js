@@ -40,6 +40,8 @@ const MainModule = require('./modules/main-module'),
         .option('--coverage-host <hosts>', 'extra hostnames to instrument (comma-separated)')
         .option('--coverage-exclude <patterns>', 'extra regex patterns to skip (comma-separated), applied ON TOP of the built-in defaults')
         .option('--coverage-no-default-excludes', 'disable the built-in exclude defaults (CSS, /node_modules/, /@vite/, ...)')
+        .option('--allow-cross-host-scripts', 'allow cross-host script requests during coverage scans')
+        .option('--block-cross-host-images', 'block cross-host image requests during coverage scans')
         .option('--coverage-verbose', 'verbose logging of coverage interception')
         .parse();
 

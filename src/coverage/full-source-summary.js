@@ -32,6 +32,7 @@ const TARGETS = {
         include: [/^js\//i, /^layuimini\/js\/lay-config\.js$/i],
         exclude: [
             /\.min\.js$/i,
+            /^js\/layui\.js$/i,
             /^js\/jquery/i,
             /^js\/bootstrap/i,
             /^js\/vue/i,
@@ -70,7 +71,7 @@ function main() {
         if (!TARGETS[name]) {
             throw new Error(`unknown target ${JSON.stringify(name)}; valid targets: ${Object.keys(TARGETS).join(', ')}`);
         }
-        summaries.push(summarizeTarget(TARGETS[name]));
+        summaries.push(summarizeTarget(resolveTarget(TARGETS[name], opts)));
     }
 
     const report = { generatedAt: new Date().toISOString(), targets: summaries };
@@ -93,7 +94,7 @@ function main() {
 }
 
 function parseArgs(args) {
-    const opts = { target: 'all', format: 'table', output: '' };
+    const opts = { target: 'all', format: 'table', output: '', coverageBase: '' };
     for (let i = 0; i < args.length; i++) {
         const arg = args[i];
         if (arg === '--target' || arg === '-t') {
@@ -102,6 +103,8 @@ function parseArgs(args) {
             opts.format = args[++i] || 'table';
         } else if (arg === '--output' || arg === '-o') {
             opts.output = args[++i] || '';
+        } else if (arg === '--coverage-base') {
+            opts.coverageBase = args[++i] || '';
         } else if (arg === '--help' || arg === '-h') {
             printHelp();
             process.exit(0);
@@ -122,9 +125,18 @@ Options:
   -t, --target <name>     Target name, comma-separated names, or all (default: all)
   -f, --format <format>   table or json (default: table)
   -o, --output <file>     Optional JSON output file; omitted means stdout only
+  --coverage-base <dir>   Directory containing .nyc_output-<target>/coverage-final.json
   -h, --help              Show this help
 
 Targets: ${Object.keys(TARGETS).join(', ')}`);
+}
+
+function resolveTarget(target, opts) {
+    if (!opts.coverageBase) return target;
+    return {
+        ...target,
+        coverageFile: path.join(path.resolve(opts.coverageBase), `.nyc_output-${target.name}/coverage-final.json`),
+    };
 }
 
 function summarizeTarget(target) {
