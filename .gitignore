@@ -1,10 +1,2 @@
 node_modules/
 .env
-
-# istanbul / nyc (anchored to the repo root so they do NOT match src/coverage/)
-/.nyc_output/
-/.nyc_output-*/
-/coverage/
-/coverage-*/
-/coverage-runs/
-/output/coverage/

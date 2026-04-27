@@ -1,0 +1,93 @@
+taskId;task;elapsedTime
+0;登录;00:01:05
+1;注册;00:01:05
+2;返回首页;00:01:05
+3;打开网站首页;00:01:05
+4;访问我的书架;00:01:05
+5;浏览全部作品;00:01:05
+6;查看排行榜;00:01:05
+7;充值;00:01:05
+8;进入作家专区;00:01:05
+9;立即注册;00:01:05
+10;访问手机站;00:01:05
+11;提交反馈留言;00:01:05
+12;下载客户端;00:01:05
+13;Log in now;00:01:18
+14;Read 示例小说03：长夜航路;00:01:57
+15;Read 示例小说04：归墟档案;00:01:57
+16;Read AI小说悄然流行：人类特有的创作力，已经被AI复制？;00:01:57
+17;Read 阅文推“单本可选新合同”：授权分级、免费或付费自选;00:01:57
+18;Read 示例小说01：星河试读计划;00:01:57
+19;Read 示例小说02：云海回响录;00:01:57
+20;Read 作者：示例作者03;00:01:57
+21;Read 作者：示例作者04;00:01:57
+22;View more;00:01:57
+23;Read 作者：示例作者01;00:01:57
+24;Select 玄幻奇幻 category;00:01:57
+25;Read 第3章 长街晚风;00:01:57
+26;Read 示例作者04;00:01:57
+27;Read 第3章 归航灯火;00:01:57
+28;Read 作者：示例作者03;00:01:57
+29;Read 第3章 雨后新城;00:01:57
+30;Read 作者：示例作者02;00:01:57
+31;Read 第3章 群星回声;00:01:57
+32;Read 作者：示例作者01;00:01:57
+33;Select male category;00:02:18
+34;Select female category;00:02:18
+35;Select unlimited;00:02:18
+36;Select fantasy;00:02:18
+37;Select wuxia;00:02:18
+38;Select urban romance;00:02:18
+39;Select historical military;00:02:18
+40;Select sci-fi horror;00:02:18
+41;Select online game competition;00:02:18
+42;Select ongoing series;00:02:18
+43;Select completed series;00:02:18
+44;Select under 300,000 words;00:02:18
+45;Select 300,000‑500,000 words;00:02:18
+46;Select 500,000‑1,000,000 words;00:02:18
+47;Select over 1,000,000 words;00:02:18
+48;Select updated within three days;00:02:18
+49;Select updated within seven days;00:02:18
+50;Select updated within half month;00:02:18
+51;Select updated within one month;00:02:18
+52;Sort by update time;00:02:18
+53;Sort by total word count;00:02:18
+54;Sort by click count;00:02:18
+55;View click ranking;00:02:43
+56;View new book ranking;00:02:43
+57;View update ranking;00:02:43
+58;View comment ranking;00:02:43
+59;Expand section;00:03:01
+60;Read novel;00:03:01
+61;Add to bookshelf;00:03:01
+62;View table of contents;00:03:01
+63;Post comment;00:03:01
+64;View all comments;00:03:01
+65;Submit;00:03:01
+66;Could you please provide the list of button labels?;00:03:43
+67;View news announcement;00:04:24
+68;Post news announcement;00:04:24
+69;Edit news announcement;00:04:24
+70;Delete news announcement;00:04:24
+71;Share news announcement;00:04:24
+72;Add author example 01;00:05:08
+73;Add author;00:06:14
+74;Edit author;00:06:14
+75;Delete author;00:06:14
+76;View author details;00:06:14
+77;View 玄幻小说;00:08:32
+78;View 修真小说;00:08:32
+79;View 都市小说;00:08:32
+80;View 历史小说;00:08:32
+81;View 网游小说;00:08:32
+82;View 科幻小说;00:08:32
+83;View 女频小说;00:08:32
+84;View 完本小说;00:08:32
+85;View novel ranking;00:08:32
+86;Search for novels;00:08:32
+87;View latest updates;00:08:32
+88;Switch to desktop site;00:08:32
+89;View reading history;00:08:32
+90;Manage bookshelf;00:08:32
+91;Close;00:08:32

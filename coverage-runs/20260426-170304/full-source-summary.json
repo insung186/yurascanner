@@ -1,0 +1,2479 @@
+{
+  "generatedAt": "2026-04-27T02:07:35.509Z",
+  "targets": [
+    {
+      "name": "shiyi-admin",
+      "coverageFile": "/home/coco/workspace/yurascanner/coverage-runs/20260426-170304/.nyc_output-shiyi-admin/coverage-final.json",
+      "sourceRoot": "/home/coco/workspace/cve/shiyi-blog/blog-admin/src",
+      "sourceFiles": 99,
+      "loadedSourceFiles": 59,
+      "missingSourceFiles": 40,
+      "sourceLines": 16162,
+      "coveredSourceLines": 1835,
+      "sourceLineCoveragePct": 11.353792847419873,
+      "executableLines": 3026,
+      "coveredExecutableLines": 1836,
+      "executableLineCoveragePct": 60.67415730337079,
+      "coverageEntries": 59,
+      "mappedCoverageEntries": 59,
+      "unmappedCoverageEntries": 0,
+      "topMissingFiles": [
+        {
+          "file": "views/monitor/job/components/CronTab.vue",
+          "sourceLines": 564
+        },
+        {
+          "file": "views/site/album/Photos.vue",
+          "sourceLines": 424
+        },
+        {
+          "file": "views/monitor/job/index.vue",
+          "sourceLines": 419
+        },
+        {
+          "file": "views/system/user/profile/index.vue",
+          "sourceLines": 361
+        },
+        {
+          "file": "views/site/friend/index.vue",
+          "sourceLines": 341
+        },
+        {
+          "file": "views/system/role/index.vue",
+          "sourceLines": 338
+        },
+        {
+          "file": "views/system/menu/index.vue",
+          "sourceLines": 331
+        },
+        {
+          "file": "views/system/dict/index.vue",
+          "sourceLines": 330
+        },
+        {
+          "file": "views/site/album/index.vue",
+          "sourceLines": 306
+        },
+        {
+          "file": "views/system/file/index.vue",
+          "sourceLines": 288
+        },
+        {
+          "file": "views/system/dict/components/DictData.vue",
+          "sourceLines": 282
+        },
+        {
+          "file": "views/monitor/cache/index.vue",
+          "sourceLines": 279
+        },
+        {
+          "file": "views/system/log/operation/index.vue",
+          "sourceLines": 265
+        },
+        {
+          "file": "views/article/category/index.vue",
+          "sourceLines": 264
+        },
+        {
+          "file": "views/site/notice/index.vue",
+          "sourceLines": 264
+        },
+        {
+          "file": "views/article/tag/index.vue",
+          "sourceLines": 263
+        },
+        {
+          "file": "views/message/feedback/index.vue",
+          "sourceLines": 251
+        },
+        {
+          "file": "views/article/moment/index.vue",
+          "sourceLines": 218
+        },
+        {
+          "file": "views/monitor/job/log.vue",
+          "sourceLines": 201
+        },
+        {
+          "file": "views/error-page/404.vue",
+          "sourceLines": 188
+        }
+      ],
+      "files": [
+        {
+          "file": "api/article/category.ts",
+          "sourceLines": 28,
+          "coveredSourceLines": 1,
+          "executableLines": 4,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/article/index.ts",
+          "sourceLines": 48,
+          "coveredSourceLines": 1,
+          "executableLines": 7,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/article/moment.ts",
+          "sourceLines": 28,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/article/tag.ts",
+          "sourceLines": 28,
+          "coveredSourceLines": 1,
+          "executableLines": 4,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/file/index.ts",
+          "sourceLines": 44,
+          "coveredSourceLines": 1,
+          "executableLines": 6,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/message/comment.ts",
+          "sourceLines": 14,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/message/feedback.ts",
+          "sourceLines": 34,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/message/message.ts",
+          "sourceLines": 14,
+          "coveredSourceLines": 1,
+          "executableLines": 2,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/monitor/cache.ts",
+          "sourceLines": 26,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/monitor/job.ts",
+          "sourceLines": 56,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/monitor/jobLog.ts",
+          "sourceLines": 20,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/monitor/server.ts",
+          "sourceLines": 7,
+          "coveredSourceLines": 1,
+          "executableLines": 1,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/site/album.ts",
+          "sourceLines": 49,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/site/config.ts",
+          "sourceLines": 14,
+          "coveredSourceLines": 2,
+          "executableLines": 2,
+          "coveredExecutableLines": 2,
+          "loaded": true
+        },
+        {
+          "file": "api/site/friend.ts",
+          "sourceLines": 28,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/site/notice.ts",
+          "sourceLines": 34,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/site/photo.ts",
+          "sourceLines": 43,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/system/auth.ts",
+          "sourceLines": 33,
+          "coveredSourceLines": 3,
+          "executableLines": 4,
+          "coveredExecutableLines": 3,
+          "loaded": true
+        },
+        {
+          "file": "api/system/dict.ts",
+          "sourceLines": 61,
+          "coveredSourceLines": 1,
+          "executableLines": 9,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/system/index.ts",
+          "sourceLines": 13,
+          "coveredSourceLines": 2,
+          "executableLines": 2,
+          "coveredExecutableLines": 2,
+          "loaded": true
+        },
+        {
+          "file": "api/system/menu.ts",
+          "sourceLines": 39,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/system/operLog.ts",
+          "sourceLines": 15,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/system/role.ts",
+          "sourceLines": 47,
+          "coveredSourceLines": 1,
+          "executableLines": 7,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/system/user.ts",
+          "sourceLines": 91,
+          "coveredSourceLines": 1,
+          "executableLines": 14,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/tool/gen.ts",
+          "sourceLines": 47,
+          "coveredSourceLines": 1,
+          "executableLines": 7,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "App.vue",
+          "sourceLines": 206,
+          "coveredSourceLines": 14,
+          "executableLines": 20,
+          "coveredExecutableLines": 14,
+          "loaded": true
+        },
+        {
+          "file": "components/ButtonGroup/index.vue",
+          "sourceLines": 14,
+          "coveredSourceLines": 6,
+          "executableLines": 11,
+          "coveredExecutableLines": 6,
+          "loaded": true
+        },
+        {
+          "file": "components/Footer/index.vue",
+          "sourceLines": 89,
+          "coveredSourceLines": 19,
+          "executableLines": 25,
+          "coveredExecutableLines": 19,
+          "loaded": true
+        },
+        {
+          "file": "components/GlobalSearch/index.vue",
+          "sourceLines": 436,
+          "coveredSourceLines": 59,
+          "executableLines": 126,
+          "coveredExecutableLines": 59,
+          "loaded": true
+        },
+        {
+          "file": "components/IconSelect/index.vue",
+          "sourceLines": 115,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "components/LockScreen/index.vue",
+          "sourceLines": 296,
+          "coveredSourceLines": 43,
+          "executableLines": 79,
+          "coveredExecutableLines": 43,
+          "loaded": true
+        },
+        {
+          "file": "components/ParentView/index.vue",
+          "sourceLines": 3,
+          "coveredSourceLines": 3,
+          "executableLines": 11,
+          "coveredExecutableLines": 4,
+          "loaded": true
+        },
+        {
+          "file": "components/SettingDrawer/index.vue",
+          "sourceLines": 280,
+          "coveredSourceLines": 47,
+          "executableLines": 100,
+          "coveredExecutableLines": 47,
+          "loaded": true
+        },
+        {
+          "file": "components/SliderCaptcha/index.vue",
+          "sourceLines": 178,
+          "coveredSourceLines": 32,
+          "executableLines": 68,
+          "coveredExecutableLines": 32,
+          "loaded": true
+        },
+        {
+          "file": "components/SvgIcon/index.vue",
+          "sourceLines": 40,
+          "coveredSourceLines": 18,
+          "executableLines": 24,
+          "coveredExecutableLines": 18,
+          "loaded": true
+        },
+        {
+          "file": "components/TagsView/index.vue",
+          "sourceLines": 529,
+          "coveredSourceLines": 63,
+          "executableLines": 117,
+          "coveredExecutableLines": 63,
+          "loaded": true
+        },
+        {
+          "file": "components/Upload/Image.vue",
+          "sourceLines": 150,
+          "coveredSourceLines": 48,
+          "executableLines": 80,
+          "coveredExecutableLines": 48,
+          "loaded": true
+        },
+        {
+          "file": "components/Watermark/index.vue",
+          "sourceLines": 91,
+          "coveredSourceLines": 31,
+          "executableLines": 66,
+          "coveredExecutableLines": 31,
+          "loaded": true
+        },
+        {
+          "file": "config/settings.ts",
+          "sourceLines": 13,
+          "coveredSourceLines": 1,
+          "executableLines": 1,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "directives/permission.ts",
+          "sourceLines": 17,
+          "coveredSourceLines": 7,
+          "executableLines": 8,
+          "coveredExecutableLines": 7,
+          "loaded": true
+        },
+        {
+          "file": "enum/MenuTypeEnum.ts",
+          "sourceLines": 6,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "icons/index.ts",
+          "sourceLines": 9,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "layouts/components/Navbar/Breadcrumb/index.vue",
+          "sourceLines": 81,
+          "coveredSourceLines": 34,
+          "executableLines": 42,
+          "coveredExecutableLines": 34,
+          "loaded": true
+        },
+        {
+          "file": "layouts/components/Navbar/index.vue",
+          "sourceLines": 106,
+          "coveredSourceLines": 31,
+          "executableLines": 43,
+          "coveredExecutableLines": 31,
+          "loaded": true
+        },
+        {
+          "file": "layouts/components/Navbar/Notification/index.vue",
+          "sourceLines": 363,
+          "coveredSourceLines": 76,
+          "executableLines": 90,
+          "coveredExecutableLines": 76,
+          "loaded": true
+        },
+        {
+          "file": "layouts/components/Navbar/UserTool/index.vue",
+          "sourceLines": 411,
+          "coveredSourceLines": 54,
+          "executableLines": 71,
+          "coveredExecutableLines": 54,
+          "loaded": true
+        },
+        {
+          "file": "layouts/components/Sidebar/index.vue",
+          "sourceLines": 169,
+          "coveredSourceLines": 41,
+          "executableLines": 56,
+          "coveredExecutableLines": 41,
+          "loaded": true
+        },
+        {
+          "file": "layouts/components/Sidebar/Link.vue",
+          "sourceLines": 45,
+          "coveredSourceLines": 20,
+          "executableLines": 27,
+          "coveredExecutableLines": 20,
+          "loaded": true
+        },
+        {
+          "file": "layouts/components/Sidebar/Logo.vue",
+          "sourceLines": 30,
+          "coveredSourceLines": 11,
+          "executableLines": 17,
+          "coveredExecutableLines": 11,
+          "loaded": true
+        },
+        {
+          "file": "layouts/components/Sidebar/MenuItem.vue",
+          "sourceLines": 65,
+          "coveredSourceLines": 35,
+          "executableLines": 42,
+          "coveredExecutableLines": 35,
+          "loaded": true
+        },
+        {
+          "file": "layouts/index.vue",
+          "sourceLines": 100,
+          "coveredSourceLines": 34,
+          "executableLines": 45,
+          "coveredExecutableLines": 34,
+          "loaded": true
+        },
+        {
+          "file": "main.ts",
+          "sourceLines": 28,
+          "coveredSourceLines": 12,
+          "executableLines": 12,
+          "coveredExecutableLines": 12,
+          "loaded": true
+        },
+        {
+          "file": "plugins/icons.ts",
+          "sourceLines": 7,
+          "coveredSourceLines": 2,
+          "executableLines": 2,
+          "coveredExecutableLines": 2,
+          "loaded": true
+        },
+        {
+          "file": "plugins/index.ts",
+          "sourceLines": 2,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": true
+        },
+        {
+          "file": "plugins/permission.ts",
+          "sourceLines": 68,
+          "coveredSourceLines": 35,
+          "executableLines": 41,
+          "coveredExecutableLines": 35,
+          "loaded": true
+        },
+        {
+          "file": "plugins/svgBuilder.ts",
+          "sourceLines": 65,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "router/index.ts",
+          "sourceLines": 56,
+          "coveredSourceLines": 7,
+          "executableLines": 9,
+          "coveredExecutableLines": 7,
+          "loaded": true
+        },
+        {
+          "file": "store/index.ts",
+          "sourceLines": 11,
+          "coveredSourceLines": 2,
+          "executableLines": 2,
+          "coveredExecutableLines": 2,
+          "loaded": true
+        },
+        {
+          "file": "store/modules/permission.ts",
+          "sourceLines": 82,
+          "coveredSourceLines": 33,
+          "executableLines": 38,
+          "coveredExecutableLines": 33,
+          "loaded": true
+        },
+        {
+          "file": "store/modules/settings.ts",
+          "sourceLines": 148,
+          "coveredSourceLines": 4,
+          "executableLines": 53,
+          "coveredExecutableLines": 4,
+          "loaded": true
+        },
+        {
+          "file": "store/modules/tagsView.ts",
+          "sourceLines": 118,
+          "coveredSourceLines": 42,
+          "executableLines": 70,
+          "coveredExecutableLines": 42,
+          "loaded": true
+        },
+        {
+          "file": "store/modules/user.ts",
+          "sourceLines": 83,
+          "coveredSourceLines": 20,
+          "executableLines": 29,
+          "coveredExecutableLines": 20,
+          "loaded": true
+        },
+        {
+          "file": "utils/auth.ts",
+          "sourceLines": 11,
+          "coveredSourceLines": 4,
+          "executableLines": 4,
+          "coveredExecutableLines": 4,
+          "loaded": true
+        },
+        {
+          "file": "utils/nprogress.ts",
+          "sourceLines": 10,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "utils/request.ts",
+          "sourceLines": 55,
+          "coveredSourceLines": 19,
+          "executableLines": 26,
+          "coveredExecutableLines": 19,
+          "loaded": true
+        },
+        {
+          "file": "utils/validate.ts",
+          "sourceLines": 3,
+          "coveredSourceLines": 1,
+          "executableLines": 1,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "views/article/article/index.vue",
+          "sourceLines": 647,
+          "coveredSourceLines": 138,
+          "executableLines": 334,
+          "coveredExecutableLines": 138,
+          "loaded": true
+        },
+        {
+          "file": "views/article/category/index.vue",
+          "sourceLines": 264,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/article/moment/index.vue",
+          "sourceLines": 218,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/article/tag/index.vue",
+          "sourceLines": 263,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/dashboard/components/ContributionGraph.vue",
+          "sourceLines": 190,
+          "coveredSourceLines": 58,
+          "executableLines": 65,
+          "coveredExecutableLines": 58,
+          "loaded": true
+        },
+        {
+          "file": "views/dashboard/components/CountTo.vue",
+          "sourceLines": 46,
+          "coveredSourceLines": 36,
+          "executableLines": 46,
+          "coveredExecutableLines": 36,
+          "loaded": true
+        },
+        {
+          "file": "views/dashboard/index.vue",
+          "sourceLines": 310,
+          "coveredSourceLines": 70,
+          "executableLines": 78,
+          "coveredExecutableLines": 70,
+          "loaded": true
+        },
+        {
+          "file": "views/error-page/404.vue",
+          "sourceLines": 188,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/login/index.vue",
+          "sourceLines": 1235,
+          "coveredSourceLines": 102,
+          "executableLines": 131,
+          "coveredExecutableLines": 102,
+          "loaded": true
+        },
+        {
+          "file": "views/message/comment/index.vue",
+          "sourceLines": 138,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/message/feedback/index.vue",
+          "sourceLines": 251,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/message/message/index.vue",
+          "sourceLines": 137,
+          "coveredSourceLines": 52,
+          "executableLines": 81,
+          "coveredExecutableLines": 52,
+          "loaded": true
+        },
+        {
+          "file": "views/monitor/cache/index.vue",
+          "sourceLines": 279,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/monitor/job/components/CronTab.vue",
+          "sourceLines": 564,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/monitor/job/index.vue",
+          "sourceLines": 419,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/monitor/job/log.vue",
+          "sourceLines": 201,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/monitor/online/index.vue",
+          "sourceLines": 119,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/monitor/server/index.vue",
+          "sourceLines": 241,
+          "coveredSourceLines": 87,
+          "executableLines": 98,
+          "coveredExecutableLines": 87,
+          "loaded": true
+        },
+        {
+          "file": "views/redirect/index.vue",
+          "sourceLines": 21,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/site/album/index.vue",
+          "sourceLines": 306,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/site/album/Photos.vue",
+          "sourceLines": 424,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/site/config/index.vue",
+          "sourceLines": 366,
+          "coveredSourceLines": 160,
+          "executableLines": 194,
+          "coveredExecutableLines": 160,
+          "loaded": true
+        },
+        {
+          "file": "views/site/friend/index.vue",
+          "sourceLines": 341,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/site/notice/index.vue",
+          "sourceLines": 264,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/system/dict/components/DictData.vue",
+          "sourceLines": 282,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/system/dict/index.vue",
+          "sourceLines": 330,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/system/file/index.vue",
+          "sourceLines": 288,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/system/log/operation/index.vue",
+          "sourceLines": 265,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/system/menu/index.vue",
+          "sourceLines": 331,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/system/role/index.vue",
+          "sourceLines": 338,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/system/user/index.vue",
+          "sourceLines": 531,
+          "coveredSourceLines": 109,
+          "executableLines": 252,
+          "coveredExecutableLines": 109,
+          "loaded": true
+        },
+        {
+          "file": "views/system/user/profile/index.vue",
+          "sourceLines": 361,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/tool/gen/index.vue",
+          "sourceLines": 554,
+          "coveredSourceLines": 98,
+          "executableLines": 222,
+          "coveredExecutableLines": 98,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "name": "shiyi-front",
+      "coverageFile": "/home/coco/workspace/yurascanner/coverage-runs/20260426-170304/.nyc_output-shiyi-front/coverage-final.json",
+      "sourceRoot": "/home/coco/workspace/cve/shiyi-blog/blog-web/src",
+      "sourceFiles": 71,
+      "loadedSourceFiles": 63,
+      "missingSourceFiles": 8,
+      "sourceLines": 18754,
+      "coveredSourceLines": 946,
+      "sourceLineCoveragePct": 5.044257225125307,
+      "executableLines": 2421,
+      "coveredExecutableLines": 946,
+      "executableLineCoveragePct": 39.07476249483685,
+      "coverageEntries": 63,
+      "mappedCoverageEntries": 63,
+      "unmappedCoverageEntries": 0,
+      "topMissingFiles": [
+        {
+          "file": "views/profile/index.vue",
+          "sourceLines": 1267
+        },
+        {
+          "file": "views/editor/index.vue",
+          "sourceLines": 529
+        },
+        {
+          "file": "views/photos/detail.vue",
+          "sourceLines": 498
+        },
+        {
+          "file": "views/hotSearch/index.vue",
+          "sourceLines": 359
+        },
+        {
+          "file": "components/AlbumPassword/index.vue",
+          "sourceLines": 113
+        },
+        {
+          "file": "components/Fireworks/index.vue",
+          "sourceLines": 98
+        },
+        {
+          "file": "api/user.js",
+          "sourceLines": 80
+        },
+        {
+          "file": "api/dict.js",
+          "sourceLines": 7
+        }
+      ],
+      "files": [
+        {
+          "file": "api/album.js",
+          "sourceLines": 28,
+          "coveredSourceLines": 1,
+          "executableLines": 4,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/article.js",
+          "sourceLines": 101,
+          "coveredSourceLines": 7,
+          "executableLines": 15,
+          "coveredExecutableLines": 7,
+          "loaded": true
+        },
+        {
+          "file": "api/auth.js",
+          "sourceLines": 61,
+          "coveredSourceLines": 0,
+          "executableLines": 9,
+          "coveredExecutableLines": 0,
+          "loaded": true
+        },
+        {
+          "file": "api/chat.js",
+          "sourceLines": 22,
+          "coveredSourceLines": 0,
+          "executableLines": 3,
+          "coveredExecutableLines": 0,
+          "loaded": true
+        },
+        {
+          "file": "api/dict.js",
+          "sourceLines": 7,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "api/file.js",
+          "sourceLines": 20,
+          "coveredSourceLines": 0,
+          "executableLines": 2,
+          "coveredExecutableLines": 0,
+          "loaded": true
+        },
+        {
+          "file": "api/friends.js",
+          "sourceLines": 14,
+          "coveredSourceLines": 1,
+          "executableLines": 2,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/hot-search.js",
+          "sourceLines": 7,
+          "coveredSourceLines": 1,
+          "executableLines": 1,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/member.js",
+          "sourceLines": 26,
+          "coveredSourceLines": 0,
+          "executableLines": 4,
+          "coveredExecutableLines": 0,
+          "loaded": true
+        },
+        {
+          "file": "api/message.js",
+          "sourceLines": 14,
+          "coveredSourceLines": 1,
+          "executableLines": 2,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/moments.js",
+          "sourceLines": 8,
+          "coveredSourceLines": 1,
+          "executableLines": 1,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/payment.js",
+          "sourceLines": 21,
+          "coveredSourceLines": 0,
+          "executableLines": 3,
+          "coveredExecutableLines": 0,
+          "loaded": true
+        },
+        {
+          "file": "api/site.js",
+          "sourceLines": 19,
+          "coveredSourceLines": 3,
+          "executableLines": 3,
+          "coveredExecutableLines": 3,
+          "loaded": true
+        },
+        {
+          "file": "api/tags.js",
+          "sourceLines": 13,
+          "coveredSourceLines": 1,
+          "executableLines": 2,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "api/user.js",
+          "sourceLines": 80,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "App.vue",
+          "sourceLines": 94,
+          "coveredSourceLines": 35,
+          "executableLines": 44,
+          "coveredExecutableLines": 35,
+          "loaded": true
+        },
+        {
+          "file": "assets/emoji.json",
+          "sourceLines": 98,
+          "coveredSourceLines": 7,
+          "executableLines": 7,
+          "coveredExecutableLines": 7,
+          "loaded": true
+        },
+        {
+          "file": "components/AlbumPassword/index.vue",
+          "sourceLines": 113,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "components/Announcement/index.vue",
+          "sourceLines": 164,
+          "coveredSourceLines": 12,
+          "executableLines": 22,
+          "coveredExecutableLines": 12,
+          "loaded": true
+        },
+        {
+          "file": "components/ArticleList/index.vue",
+          "sourceLines": 372,
+          "coveredSourceLines": 12,
+          "executableLines": 17,
+          "coveredExecutableLines": 12,
+          "loaded": true
+        },
+        {
+          "file": "components/Comment/index.vue",
+          "sourceLines": 1109,
+          "coveredSourceLines": 45,
+          "executableLines": 184,
+          "coveredExecutableLines": 45,
+          "loaded": true
+        },
+        {
+          "file": "components/common/Carousel.vue",
+          "sourceLines": 202,
+          "coveredSourceLines": 17,
+          "executableLines": 24,
+          "coveredExecutableLines": 17,
+          "loaded": true
+        },
+        {
+          "file": "components/common/ColorPicker.vue",
+          "sourceLines": 168,
+          "coveredSourceLines": 17,
+          "executableLines": 25,
+          "coveredExecutableLines": 17,
+          "loaded": true
+        },
+        {
+          "file": "components/common/EmojiPicker.vue",
+          "sourceLines": 229,
+          "coveredSourceLines": 18,
+          "executableLines": 25,
+          "coveredExecutableLines": 18,
+          "loaded": true
+        },
+        {
+          "file": "components/common/FloatingButtons.vue",
+          "sourceLines": 161,
+          "coveredSourceLines": 17,
+          "executableLines": 25,
+          "coveredExecutableLines": 17,
+          "loaded": true
+        },
+        {
+          "file": "components/common/ImagePreview.vue",
+          "sourceLines": 340,
+          "coveredSourceLines": 14,
+          "executableLines": 68,
+          "coveredExecutableLines": 14,
+          "loaded": true
+        },
+        {
+          "file": "components/common/Loading.vue",
+          "sourceLines": 149,
+          "coveredSourceLines": 13,
+          "executableLines": 27,
+          "coveredExecutableLines": 13,
+          "loaded": true
+        },
+        {
+          "file": "components/Fireworks/index.vue",
+          "sourceLines": 98,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "components/Lanterns/index.vue",
+          "sourceLines": 208,
+          "coveredSourceLines": 11,
+          "executableLines": 16,
+          "coveredExecutableLines": 11,
+          "loaded": true
+        },
+        {
+          "file": "components/Login/index.vue",
+          "sourceLines": 711,
+          "coveredSourceLines": 32,
+          "executableLines": 124,
+          "coveredExecutableLines": 32,
+          "loaded": true
+        },
+        {
+          "file": "components/MembershipDialog/index.vue",
+          "sourceLines": 543,
+          "coveredSourceLines": 13,
+          "executableLines": 59,
+          "coveredExecutableLines": 13,
+          "loaded": true
+        },
+        {
+          "file": "components/MomentsList/index.vue",
+          "sourceLines": 121,
+          "coveredSourceLines": 23,
+          "executableLines": 29,
+          "coveredExecutableLines": 23,
+          "loaded": true
+        },
+        {
+          "file": "components/PaymentDialog/index.vue",
+          "sourceLines": 313,
+          "coveredSourceLines": 12,
+          "executableLines": 52,
+          "coveredExecutableLines": 12,
+          "loaded": true
+        },
+        {
+          "file": "components/RandomVideo/index.vue",
+          "sourceLines": 71,
+          "coveredSourceLines": 11,
+          "executableLines": 26,
+          "coveredExecutableLines": 11,
+          "loaded": true
+        },
+        {
+          "file": "components/Search/index.vue",
+          "sourceLines": 391,
+          "coveredSourceLines": 21,
+          "executableLines": 60,
+          "coveredExecutableLines": 21,
+          "loaded": true
+        },
+        {
+          "file": "components/Sidebar/index.vue",
+          "sourceLines": 632,
+          "coveredSourceLines": 21,
+          "executableLines": 32,
+          "coveredExecutableLines": 21,
+          "loaded": true
+        },
+        {
+          "file": "components/SvgIcon/index.vue",
+          "sourceLines": 40,
+          "coveredSourceLines": 13,
+          "executableLines": 19,
+          "coveredExecutableLines": 13,
+          "loaded": true
+        },
+        {
+          "file": "directives/animate.js",
+          "sourceLines": 15,
+          "coveredSourceLines": 1,
+          "executableLines": 7,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "directives/clickOutside.js",
+          "sourceLines": 13,
+          "coveredSourceLines": 5,
+          "executableLines": 5,
+          "coveredExecutableLines": 5,
+          "loaded": true
+        },
+        {
+          "file": "directives/loading.js",
+          "sourceLines": 37,
+          "coveredSourceLines": 18,
+          "executableLines": 18,
+          "coveredExecutableLines": 18,
+          "loaded": true
+        },
+        {
+          "file": "layout/Footer/index.vue",
+          "sourceLines": 128,
+          "coveredSourceLines": 20,
+          "executableLines": 27,
+          "coveredExecutableLines": 20,
+          "loaded": true
+        },
+        {
+          "file": "layout/Header/index.vue",
+          "sourceLines": 830,
+          "coveredSourceLines": 37,
+          "executableLines": 57,
+          "coveredExecutableLines": 37,
+          "loaded": true
+        },
+        {
+          "file": "layout/index.vue",
+          "sourceLines": 46,
+          "coveredSourceLines": 10,
+          "executableLines": 15,
+          "coveredExecutableLines": 10,
+          "loaded": true
+        },
+        {
+          "file": "layout/MobileMenu/index.vue",
+          "sourceLines": 155,
+          "coveredSourceLines": 18,
+          "executableLines": 26,
+          "coveredExecutableLines": 18,
+          "loaded": true
+        },
+        {
+          "file": "main.js",
+          "sourceLines": 51,
+          "coveredSourceLines": 19,
+          "executableLines": 19,
+          "coveredExecutableLines": 19,
+          "loaded": true
+        },
+        {
+          "file": "router/index.js",
+          "sourceLines": 205,
+          "coveredSourceLines": 16,
+          "executableLines": 19,
+          "coveredExecutableLines": 16,
+          "loaded": true
+        },
+        {
+          "file": "store/index.js",
+          "sourceLines": 96,
+          "coveredSourceLines": 11,
+          "executableLines": 32,
+          "coveredExecutableLines": 11,
+          "loaded": true
+        },
+        {
+          "file": "utils/browser.js",
+          "sourceLines": 81,
+          "coveredSourceLines": 8,
+          "executableLines": 53,
+          "coveredExecutableLines": 8,
+          "loaded": true
+        },
+        {
+          "file": "utils/cookie.js",
+          "sourceLines": 20,
+          "coveredSourceLines": 4,
+          "executableLines": 7,
+          "coveredExecutableLines": 4,
+          "loaded": true
+        },
+        {
+          "file": "utils/loading.js",
+          "sourceLines": 17,
+          "coveredSourceLines": 3,
+          "executableLines": 11,
+          "coveredExecutableLines": 3,
+          "loaded": true
+        },
+        {
+          "file": "utils/request.js",
+          "sourceLines": 40,
+          "coveredSourceLines": 17,
+          "executableLines": 21,
+          "coveredExecutableLines": 17,
+          "loaded": true
+        },
+        {
+          "file": "utils/scroll.js",
+          "sourceLines": 31,
+          "coveredSourceLines": 22,
+          "executableLines": 23,
+          "coveredExecutableLines": 22,
+          "loaded": true
+        },
+        {
+          "file": "utils/theme.js",
+          "sourceLines": 23,
+          "coveredSourceLines": 12,
+          "executableLines": 13,
+          "coveredExecutableLines": 12,
+          "loaded": true
+        },
+        {
+          "file": "utils/time.js",
+          "sourceLines": 45,
+          "coveredSourceLines": 13,
+          "executableLines": 33,
+          "coveredExecutableLines": 13,
+          "loaded": true
+        },
+        {
+          "file": "views/404/404.vue",
+          "sourceLines": 80,
+          "coveredSourceLines": 9,
+          "executableLines": 14,
+          "coveredExecutableLines": 9,
+          "loaded": true
+        },
+        {
+          "file": "views/about/index.vue",
+          "sourceLines": 53,
+          "coveredSourceLines": 17,
+          "executableLines": 25,
+          "coveredExecutableLines": 17,
+          "loaded": true
+        },
+        {
+          "file": "views/archives/index.vue",
+          "sourceLines": 327,
+          "coveredSourceLines": 27,
+          "executableLines": 34,
+          "coveredExecutableLines": 27,
+          "loaded": true
+        },
+        {
+          "file": "views/article/index.vue",
+          "sourceLines": 1783,
+          "coveredSourceLines": 101,
+          "executableLines": 262,
+          "coveredExecutableLines": 101,
+          "loaded": true
+        },
+        {
+          "file": "views/categories/index.vue",
+          "sourceLines": 336,
+          "coveredSourceLines": 11,
+          "executableLines": 34,
+          "coveredExecutableLines": 11,
+          "loaded": true
+        },
+        {
+          "file": "views/chat/index.vue",
+          "sourceLines": 2297,
+          "coveredSourceLines": 23,
+          "executableLines": 488,
+          "coveredExecutableLines": 23,
+          "loaded": true
+        },
+        {
+          "file": "views/editor/index.vue",
+          "sourceLines": 529,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/friends/index.vue",
+          "sourceLines": 678,
+          "coveredSourceLines": 18,
+          "executableLines": 38,
+          "coveredExecutableLines": 18,
+          "loaded": true
+        },
+        {
+          "file": "views/home/index.vue",
+          "sourceLines": 494,
+          "coveredSourceLines": 23,
+          "executableLines": 31,
+          "coveredExecutableLines": 23,
+          "loaded": true
+        },
+        {
+          "file": "views/hotSearch/index.vue",
+          "sourceLines": 359,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/hotSearch/index2.vue",
+          "sourceLines": 424,
+          "coveredSourceLines": 25,
+          "executableLines": 40,
+          "coveredExecutableLines": 25,
+          "loaded": true
+        },
+        {
+          "file": "views/messages/index.vue",
+          "sourceLines": 170,
+          "coveredSourceLines": 17,
+          "executableLines": 42,
+          "coveredExecutableLines": 17,
+          "loaded": true
+        },
+        {
+          "file": "views/moments/index.vue",
+          "sourceLines": 219,
+          "coveredSourceLines": 19,
+          "executableLines": 32,
+          "coveredExecutableLines": 19,
+          "loaded": true
+        },
+        {
+          "file": "views/photos/detail.vue",
+          "sourceLines": 498,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/photos/index.vue",
+          "sourceLines": 241,
+          "coveredSourceLines": 14,
+          "executableLines": 20,
+          "coveredExecutableLines": 14,
+          "loaded": true
+        },
+        {
+          "file": "views/profile/index.vue",
+          "sourceLines": 1267,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "views/tags/index.vue",
+          "sourceLines": 398,
+          "coveredSourceLines": 28,
+          "executableLines": 39,
+          "coveredExecutableLines": 28,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "name": "novel-admin",
+      "coverageFile": "/home/coco/workspace/yurascanner/coverage-runs/20260426-170304/.nyc_output-novel-admin/coverage-final.json",
+      "sourceRoot": "/home/coco/workspace/cve/novel-plus/novel-admin/src/main/resources/static",
+      "sourceFiles": 81,
+      "loadedSourceFiles": 27,
+      "missingSourceFiles": 54,
+      "sourceLines": 9454,
+      "coveredSourceLines": 452,
+      "sourceLineCoveragePct": 4.78104506029194,
+      "executableLines": 1317,
+      "coveredExecutableLines": 452,
+      "executableLineCoveragePct": 34.3204252088079,
+      "coverageEntries": 37,
+      "mappedCoverageEntries": 37,
+      "unmappedCoverageEntries": 0,
+      "topMissingFiles": [
+        {
+          "file": "js/appjs/test/order/order.js",
+          "sourceLines": 295
+        },
+        {
+          "file": "js/appjs/common/genColumns/genColumns.js",
+          "sourceLines": 279
+        },
+        {
+          "file": "js/appjs/novel/bookIndex/bookIndex.js",
+          "sourceLines": 190
+        },
+        {
+          "file": "js/appjs/novel/bookContent/bookContent.js",
+          "sourceLines": 162
+        },
+        {
+          "file": "js/appjs/system/roleDataPerm/roleDataPerm.js",
+          "sourceLines": 162
+        },
+        {
+          "file": "js/appjs/common/log/log.js",
+          "sourceLines": 153
+        },
+        {
+          "file": "js/appjs/system/menu/menu.js",
+          "sourceLines": 147
+        },
+        {
+          "file": "js/appjs/system/dataPerm/edit.js",
+          "sourceLines": 123
+        },
+        {
+          "file": "js/appjs/system/user/edit.js",
+          "sourceLines": 118
+        },
+        {
+          "file": "js/appjs/system/user/add.js",
+          "sourceLines": 116
+        },
+        {
+          "file": "js/appjs/novel/news/edit.js",
+          "sourceLines": 111
+        },
+        {
+          "file": "js/appjs/system/dataPerm/add.js",
+          "sourceLines": 110
+        },
+        {
+          "file": "js/appjs/system/role/edit.js",
+          "sourceLines": 107
+        },
+        {
+          "file": "js/appjs/novel/bookSetting/edit.js",
+          "sourceLines": 105
+        },
+        {
+          "file": "js/appjs/system/role/add.js",
+          "sourceLines": 105
+        },
+        {
+          "file": "js/appjs/novel/news/add.js",
+          "sourceLines": 102
+        },
+        {
+          "file": "js/appjs/novel/authorCode/edit.js",
+          "sourceLines": 99
+        },
+        {
+          "file": "js/appjs/novel/bookSetting/add.js",
+          "sourceLines": 98
+        },
+        {
+          "file": "js/appjs/novel/authorCode/add.js",
+          "sourceLines": 94
+        },
+        {
+          "file": "js/appjs/novel/category/edit.js",
+          "sourceLines": 93
+        }
+      ],
+      "files": [
+        {
+          "file": "js/app.js",
+          "sourceLines": 206,
+          "coveredSourceLines": 55,
+          "executableLines": 131,
+          "coveredExecutableLines": 55,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/common/dict/add.js",
+          "sourceLines": 45,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/common/dict/dict.js",
+          "sourceLines": 225,
+          "coveredSourceLines": 17,
+          "executableLines": 44,
+          "coveredExecutableLines": 17,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/common/dict/edit.js",
+          "sourceLines": 45,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/common/genColumns/add.js",
+          "sourceLines": 45,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/common/genColumns/edit.js",
+          "sourceLines": 62,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/common/genColumns/genColumns.js",
+          "sourceLines": 279,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/common/generator/edit.js",
+          "sourceLines": 55,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/common/generator/list.js",
+          "sourceLines": 152,
+          "coveredSourceLines": 7,
+          "executableLines": 37,
+          "coveredExecutableLines": 7,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/common/log/log.js",
+          "sourceLines": 153,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/author/add.js",
+          "sourceLines": 86,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/author/author.js",
+          "sourceLines": 198,
+          "coveredSourceLines": 16,
+          "executableLines": 47,
+          "coveredExecutableLines": 16,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/novel/author/edit.js",
+          "sourceLines": 87,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/authorCode/add.js",
+          "sourceLines": 94,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/authorCode/authorCode.js",
+          "sourceLines": 163,
+          "coveredSourceLines": 14,
+          "executableLines": 39,
+          "coveredExecutableLines": 14,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/novel/authorCode/edit.js",
+          "sourceLines": 99,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/book/add.js",
+          "sourceLines": 86,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/book/book.js",
+          "sourceLines": 207,
+          "coveredSourceLines": 16,
+          "executableLines": 41,
+          "coveredExecutableLines": 16,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/novel/book/edit.js",
+          "sourceLines": 87,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/bookComment/add.js",
+          "sourceLines": 86,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/bookComment/bookComment.js",
+          "sourceLines": 166,
+          "coveredSourceLines": 15,
+          "executableLines": 40,
+          "coveredExecutableLines": 15,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/novel/bookComment/edit.js",
+          "sourceLines": 87,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/bookContent/add.js",
+          "sourceLines": 86,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/bookContent/bookContent.js",
+          "sourceLines": 162,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/bookContent/edit.js",
+          "sourceLines": 87,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/bookIndex/add.js",
+          "sourceLines": 86,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/bookIndex/bookIndex.js",
+          "sourceLines": 190,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/bookIndex/edit.js",
+          "sourceLines": 87,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/bookSetting/add.js",
+          "sourceLines": 98,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/bookSetting/bookSetting.js",
+          "sourceLines": 163,
+          "coveredSourceLines": 15,
+          "executableLines": 40,
+          "coveredExecutableLines": 15,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/novel/bookSetting/edit.js",
+          "sourceLines": 105,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/category/add.js",
+          "sourceLines": 90,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/category/category.js",
+          "sourceLines": 158,
+          "coveredSourceLines": 15,
+          "executableLines": 40,
+          "coveredExecutableLines": 15,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/novel/category/edit.js",
+          "sourceLines": 93,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/friendLink/add.js",
+          "sourceLines": 86,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/friendLink/edit.js",
+          "sourceLines": 87,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/friendLink/friendLink.js",
+          "sourceLines": 169,
+          "coveredSourceLines": 16,
+          "executableLines": 41,
+          "coveredExecutableLines": 16,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/novel/news/add.js",
+          "sourceLines": 102,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/news/edit.js",
+          "sourceLines": 111,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/news/news.js",
+          "sourceLines": 166,
+          "coveredSourceLines": 15,
+          "executableLines": 40,
+          "coveredExecutableLines": 15,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/novel/pay/add.js",
+          "sourceLines": 86,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/pay/edit.js",
+          "sourceLines": 87,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/pay/pay.js",
+          "sourceLines": 157,
+          "coveredSourceLines": 10,
+          "executableLines": 38,
+          "coveredExecutableLines": 10,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/novel/user/add.js",
+          "sourceLines": 86,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/user/edit.js",
+          "sourceLines": 87,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/user/user.js",
+          "sourceLines": 157,
+          "coveredSourceLines": 13,
+          "executableLines": 38,
+          "coveredExecutableLines": 13,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/novel/userFeedback/add.js",
+          "sourceLines": 86,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/userFeedback/edit.js",
+          "sourceLines": 87,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/novel/userFeedback/userFeedback.js",
+          "sourceLines": 143,
+          "coveredSourceLines": 11,
+          "executableLines": 36,
+          "coveredExecutableLines": 11,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/novel/websiteInfo/edit.js",
+          "sourceLines": 82,
+          "coveredSourceLines": 8,
+          "executableLines": 29,
+          "coveredExecutableLines": 8,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/system/dataPerm/add.js",
+          "sourceLines": 110,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/dataPerm/dataPerm.js",
+          "sourceLines": 210,
+          "coveredSourceLines": 23,
+          "executableLines": 50,
+          "coveredExecutableLines": 23,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/system/dataPerm/edit.js",
+          "sourceLines": 123,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/dept/add.js",
+          "sourceLines": 45,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/dept/dept.js",
+          "sourceLines": 152,
+          "coveredSourceLines": 12,
+          "executableLines": 35,
+          "coveredExecutableLines": 12,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/system/dept/edit.js",
+          "sourceLines": 45,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/menu/add.js",
+          "sourceLines": 62,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/menu/edit.js",
+          "sourceLines": 83,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/menu/menu.js",
+          "sourceLines": 147,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/online/online.js",
+          "sourceLines": 200,
+          "coveredSourceLines": 10,
+          "executableLines": 44,
+          "coveredExecutableLines": 10,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/system/role/add.js",
+          "sourceLines": 105,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/role/edit.js",
+          "sourceLines": 107,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/role/role.js",
+          "sourceLines": 132,
+          "coveredSourceLines": 7,
+          "executableLines": 30,
+          "coveredExecutableLines": 7,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/system/roleDataPerm/add.js",
+          "sourceLines": 86,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/roleDataPerm/edit.js",
+          "sourceLines": 87,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/roleDataPerm/roleDataPerm.js",
+          "sourceLines": 162,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/user/add.js",
+          "sourceLines": 116,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/user/edit.js",
+          "sourceLines": 118,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/system/user/java2nb.js",
+          "sourceLines": 261,
+          "coveredSourceLines": 32,
+          "executableLines": 136,
+          "coveredExecutableLines": 32,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/system/user/personal.js",
+          "sourceLines": 60,
+          "coveredSourceLines": 5,
+          "executableLines": 25,
+          "coveredExecutableLines": 5,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/system/user/user.js",
+          "sourceLines": 200,
+          "coveredSourceLines": 19,
+          "executableLines": 48,
+          "coveredExecutableLines": 19,
+          "loaded": true
+        },
+        {
+          "file": "js/appjs/test/order/add.js",
+          "sourceLines": 86,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/test/order/edit.js",
+          "sourceLines": 87,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/appjs/test/order/order.js",
+          "sourceLines": 295,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/common.js",
+          "sourceLines": 72,
+          "coveredSourceLines": 13,
+          "executableLines": 47,
+          "coveredExecutableLines": 13,
+          "loaded": true
+        },
+        {
+          "file": "js/contabs.js",
+          "sourceLines": 226,
+          "coveredSourceLines": 55,
+          "executableLines": 152,
+          "coveredExecutableLines": 55,
+          "loaded": true
+        },
+        {
+          "file": "js/content.js",
+          "sourceLines": 76,
+          "coveredSourceLines": 6,
+          "executableLines": 37,
+          "coveredExecutableLines": 6,
+          "loaded": true
+        },
+        {
+          "file": "js/dict-util.js",
+          "sourceLines": 44,
+          "coveredSourceLines": 23,
+          "executableLines": 28,
+          "coveredExecutableLines": 23,
+          "loaded": true
+        },
+        {
+          "file": "js/openTab.js",
+          "sourceLines": 11,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "js/welcome.js",
+          "sourceLines": 32,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "layuimini/js/lay-config.js",
+          "sourceLines": 17,
+          "coveredSourceLines": 4,
+          "executableLines": 4,
+          "coveredExecutableLines": 4,
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "name": "novel-front",
+      "coverageFile": "/home/coco/workspace/yurascanner/coverage-runs/20260426-170304/.nyc_output-novel-front/coverage-final.json",
+      "sourceRoot": "/home/coco/workspace/cve/novel-plus/novel-front/src/main/resources/static",
+      "sourceFiles": 18,
+      "loadedSourceFiles": 10,
+      "missingSourceFiles": 8,
+      "sourceLines": 2509,
+      "coveredSourceLines": 163,
+      "sourceLineCoveragePct": 6.496612196094062,
+      "executableLines": 711,
+      "coveredExecutableLines": 163,
+      "executableLineCoveragePct": 22.925457102672294,
+      "coverageEntries": 10,
+      "mappedCoverageEntries": 10,
+      "unmappedCoverageEntries": 0,
+      "topMissingFiles": [
+        {
+          "file": "javascript/YT.js",
+          "sourceLines": 580
+        },
+        {
+          "file": "javascript/ajaxfileupload.js",
+          "sourceLines": 171
+        },
+        {
+          "file": "mobile/js/read.js",
+          "sourceLines": 141
+        },
+        {
+          "file": "mobile/js/lazyload.js",
+          "sourceLines": 131
+        },
+        {
+          "file": "javascript/user.js",
+          "sourceLines": 77
+        },
+        {
+          "file": "javascript/ycUtils.js",
+          "sourceLines": 30
+        },
+        {
+          "file": "javascript/date.js",
+          "sourceLines": 15
+        },
+        {
+          "file": "javascript/layer.m.js",
+          "sourceLines": 1
+        }
+      ],
+      "files": [
+        {
+          "file": "javascript/ajaxfileupload.js",
+          "sourceLines": 171,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "javascript/authorinfo.js",
+          "sourceLines": 1,
+          "coveredSourceLines": 1,
+          "executableLines": 1,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "javascript/bookclass.js",
+          "sourceLines": 196,
+          "coveredSourceLines": 1,
+          "executableLines": 1,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "javascript/bookdetail.js",
+          "sourceLines": 273,
+          "coveredSourceLines": 15,
+          "executableLines": 155,
+          "coveredExecutableLines": 15,
+          "loaded": true
+        },
+        {
+          "file": "javascript/common.js",
+          "sourceLines": 134,
+          "coveredSourceLines": 31,
+          "executableLines": 80,
+          "coveredExecutableLines": 31,
+          "loaded": true
+        },
+        {
+          "file": "javascript/date.js",
+          "sourceLines": 15,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "javascript/header.js",
+          "sourceLines": 140,
+          "coveredSourceLines": 16,
+          "executableLines": 92,
+          "coveredExecutableLines": 16,
+          "loaded": true
+        },
+        {
+          "file": "javascript/layer.m.js",
+          "sourceLines": 1,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "javascript/lazyload.js",
+          "sourceLines": 131,
+          "coveredSourceLines": 47,
+          "executableLines": 78,
+          "coveredExecutableLines": 47,
+          "loaded": true
+        },
+        {
+          "file": "javascript/pay.js",
+          "sourceLines": 60,
+          "coveredSourceLines": 5,
+          "executableLines": 40,
+          "coveredExecutableLines": 5,
+          "loaded": true
+        },
+        {
+          "file": "javascript/ufans.js",
+          "sourceLines": 166,
+          "coveredSourceLines": 1,
+          "executableLines": 104,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        },
+        {
+          "file": "javascript/user.js",
+          "sourceLines": 77,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "javascript/ycUtils.js",
+          "sourceLines": 30,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "javascript/YT.js",
+          "sourceLines": 580,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "mobile/js/common.js",
+          "sourceLines": 177,
+          "coveredSourceLines": 45,
+          "executableLines": 109,
+          "coveredExecutableLines": 45,
+          "loaded": true
+        },
+        {
+          "file": "mobile/js/lazyload.js",
+          "sourceLines": 131,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "mobile/js/read.js",
+          "sourceLines": 141,
+          "coveredSourceLines": 0,
+          "executableLines": 0,
+          "coveredExecutableLines": 0,
+          "loaded": false
+        },
+        {
+          "file": "mobile/js/wap_collect.js",
+          "sourceLines": 85,
+          "coveredSourceLines": 1,
+          "executableLines": 51,
+          "coveredExecutableLines": 1,
+          "loaded": true
+        }
+      ]
+    }
+  ],
+  "total": {
+    "sourceFiles": 269,
+    "loadedSourceFiles": 159,
+    "missingSourceFiles": 110,
+    "sourceLines": 46879,
+    "coveredSourceLines": 3396,
+    "executableLines": 7475,
+    "coveredExecutableLines": 3397,
+    "coverageEntries": 169,
+    "mappedCoverageEntries": 169,
+    "unmappedCoverageEntries": 0,
+    "sourceLineCoveragePct": 7.244181829817189,
+    "executableLineCoveragePct": 45.44481605351171
+  }
+}

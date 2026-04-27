@@ -1,0 +1,69 @@
+taskId;task;startTime;endTime;duration;steps
+0;Visit the blog;00:05:03;00:06:21;00:01:17;0
+1;Go to the homepage;00:06:22;00:06:31;00:00:09;0
+2;Browse article archive;00:06:32;00:08:14;00:01:41;0
+3;Read short messages (说说);00:08:15;00:10:02;00:01:46;0
+4;Check hot search topics;00:10:03;00:11:45;00:01:41;0
+5;View photo album;00:11:46;00:13:06;00:01:20;0
+6;Leave a message on the message board;00:13:08;00:16:48;00:03:40;8
+7;Visit friends links;00:16:54;00:19:07;00:02:12;3
+8;Read about the site;00:19:13;00:21:11;00:01:58;1
+9;Search for content;00:21:13;00:21:18;00:00:05;0
+10;Read more articles;00:21:19;00:22:22;00:01:02;4
+11;Add a QQ contact;00:22:28;00:24:16;00:01:47;1
+12;Join a QQ group;00:24:17;00:25:12;00:00:55;3
+13;Send an email;00:25:13;00:25:33;00:00:20;1
+14;Add a WeChat contact;00:25:35;00:25:51;00:00:16;1
+15;Start a chat;00:25:52;00:27:20;00:01:28;0
+16;Switch website theme;00:27:21;00:27:53;00:00:31;2
+17;Download resource software;00:27:54;00:30:48;00:02:53;2
+18;Access Neat-Admin;00:30:54;00:32:29;00:01:35;0
+19;Archive;00:32:31;00:32:39;00:00:08;0
+20;Categorize;00:32:40;00:33:17;00:00:37;0
+21;Tag;00:33:18;00:33:29;00:00:10;0
+22;Select 2024;00:33:30;00:34:52;00:01:22;0
+23;Open Neat-Admin;00:34:53;00:36:40;00:01:46;0
+24;Search on Baidu;00:36:41;00:37:20;00:00:39;1
+25;Search on Google;00:37:21;00:37:27;00:00:05;0
+26;View Gitee trending;00:37:28;00:38:49;00:01:21;0
+27;View GitHub trending;00:38:51;00:39:15;00:00:24;0
+28;View Weibo hot search;00:39:16;00:40:30;00:01:13;0
+29;View Zhihu hot list;00:40:31;00:43:59;00:03:27;2
+30;View Toutiao hot list;00:44:06;00:46:15;00:02:09;1
+31;View Baidu hot search;00:46:22;00:46:46;00:00:24;1
+32;View CSDN hot list;00:46:53;00:47:08;00:00:15;1
+33;Apply for a friend link;00:47:14;00:48:50;00:01:35;0
+34;Copy image link;00:48:56;00:49:27;00:00:30;1
+35;Open https://www.shiyit.com;00:49:33;00:50:26;00:00:52;1
+36;查看关于我;00:50:32;00:53:13;00:02:40;3
+37;查看网站源码;00:53:19;00:54:22;00:01:03;3
+38;进入后台管理;00:54:29;00:55:13;00:00:44;3
+39;Close the current window;00:55:20;00:55:42;00:00:21;1
+40;Configure Spring Boot application;00:55:43;00:57:51;00:02:08;0
+41;Search Elasticsearch index;00:57:52;00:59:14;00:01:21;0
+42;Write a blog post;00:59:15;01:01:02;00:01:46;0
+43;Create a Vue component;01:01:03;01:01:20;00:00:17;0
+44;Deploy Spring Cloud service;01:01:21;01:01:32;00:00:11;0
+45;Use Redis cache;01:01:34;01:03:11;00:01:37;0
+46;Set up Linux server;01:03:12;01:04:31;00:01:18;0
+47;Manage MySQL database;01:04:32;01:05:53;00:01:21;0
+48;Configure Nginx reverse proxy;01:05:54;01:06:02;00:00:08;0
+49;Run asynchronous task;01:06:03;01:07:25;00:01:21;0
+50;Write JavaScript function;01:07:26;01:08:49;00:01:23;0
+51;Set up Docker container;01:08:51;01:11:21;00:02:30;1
+52;Implement Aspect oriented programming;01:11:27;01:12:37;00:01:09;1
+53;Set up OAuth2 authentication;01:12:43;01:13:33;00:00:50;0
+54;Manage server resources;01:13:34;01:14:59;00:01:24;0
+55;Style with CSS;01:15:00;01:16:19;00:01:19;0
+56;Develop Java application;01:16:20;01:16:27;00:00:07;0
+57;Learn Java concurrency utilities;01:16:28;01:18:02;00:01:33;0
+58;Handle high concurrency scenarios;01:18:03;01:20:11;00:02:08;1
+59;Access resources;01:20:17;01:21:47;00:01:30;1
+60;Use WebSocket for real-time communication;01:21:53;01:25:14;00:03:20;10
+61;Build UniApp application;01:25:20;01:26:34;00:01:14;3
+62;Install Baota panel;01:26:40;01:26:58;00:00:18;0
+63;Set up Vite project;01:26:59;01:28:14;00:01:15;0
+64;Create Electron application;01:28:16;01:29:48;00:01:31;0
+65;Reset password;01:29:54;01:30:34;00:00:40;2
+66;Login;01:30:40;01:32:25;00:01:44;1
+67;Register;01:32:31;01:33:26;00:00:55;0

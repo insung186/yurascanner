@@ -1,0 +1,98 @@
+taskId;task;elapsedTime
+0;Visit 墨笺博客;00:01:04
+1;Go to homepage;00:01:04
+2;Browse article archive;00:01:04
+3;Post a说说;00:01:04
+4;Check hot search topics;00:01:04
+5;View photo album;00:01:04
+6;Leave a message on the message board;00:01:04
+7;View friendship links;00:01:04
+8;Read about the site;00:01:04
+9;Search the site;00:01:04
+10;Read more;00:01:04
+11;Add QQ contact;00:01:04
+12;Join QQ group;00:01:04
+13;Send email;00:01:04
+14;Add WeChat contact;00:01:04
+15;Chat with support;00:01:04
+16;Switch theme;00:01:04
+17;Go to page 1;00:01:04
+18;Download resource software;00:01:04
+19;Access Neat‑Admin system;00:01:04
+20;Archive an item;00:01:59
+21;Classify an item;00:01:59
+22;Add a tag;00:01:59
+23;Select 2024;00:01:59
+24;View Neat-Admin details;00:01:59
+25;Search Baidu;00:03:28
+26;Search Google;00:03:28
+27;Search Gitee;00:03:28
+28;Search GitHub;00:03:28
+29;View Weibo hot search;00:03:28
+30;View Zhihu hot list;00:03:28
+31;View Toufang hot list;00:03:28
+32;View Baidu hot search;00:03:28
+33;View CSDN hot list;00:03:28
+34;Read 习近平谈政绩观;00:03:28
+35;Read 上海警方通报2女子因抢座冲突;00:03:28
+36;Read 集体离职撕开东方甄选内部乱象;00:03:28
+37;Read 守护创新的力量;00:03:28
+38;Read 老祖宗不愿带回来的食物一定难吃;00:03:28
+39;Read 日美英联手针对中国;00:03:28
+40;Read 张月听到者来女淘汰的反应;00:03:28
+41;Read 余承东检讨称以前做车不重视外观;00:03:28
+42;Read 王者敖隐新皮肤技能特效;00:03:28
+43;Read 卢昱晓袖口有虫爬出来;00:03:28
+44;Apply for friend link;00:04:07
+45;Copy image link;00:04:07
+46;Open the website;00:04:07
+47;Open About Me;00:05:04
+48;View Website Source Code;00:05:04
+49;Open Admin Panel;00:05:04
+50;Close the dialog;00:06:00
+51;Deploy a Spring Boot application;00:06:00
+52;Configure Elasticsearch;00:06:00
+53;Write a blog post;00:06:00
+54;Build a Vue component;00:06:00
+55;Launch a Spring Cloud service;00:06:00
+56;Set up Redis cache;00:06:00
+57;Manage Linux server;00:06:00
+58;Manage MySQL database;00:06:00
+59;Configure Nginx reverse proxy;00:06:00
+60;Implement async processing;00:06:00
+61;Write JavaScript code;00:06:00
+62;Set up Docker container;00:06:00
+63;Implement Aspect logging;00:06:00
+64;Configure OAuth2 authentication;00:06:00
+65;Monitor server resources;00:06:00
+66;Apply CSS styles;00:06:00
+67;Develop Java application;00:06:00
+68;Implement Java concurrency;00:06:00
+69;Handle high concurrency load;00:06:00
+70;Manage resources;00:06:00
+71;Implement WebSocket communication;00:06:00
+72;Create uniapp project;00:06:00
+73;Use 宝塔 panel to manage server;00:06:00
+74;Initialize Vite project;00:06:00
+75;Build Electron app;00:06:00
+76;Share content;00:07:11
+77;Insert emoji;00:07:11
+78;Change text color;00:07:11
+79;Bold text;00:07:11
+80;Insert inline code;00:07:11
+81;Insert code block;00:07:11
+82;Quote text;00:07:11
+83;Post a comment;00:07:11
+84;View latest;00:07:11
+85;View hottest;00:07:11
+86;Reply to comment;00:07:11
+87;Scroll to top;00:07:11
+88;Select 0;00:07:11
+89;Select 2;00:07:11
+90;Read preface;00:07:11
+91;Preview video;00:07:11
+92;View repository address;00:07:11
+93;忘记密码;00:07:40
+94;登录;00:07:40
+95;立即注册;00:07:40
+96;其他登录方式;00:07:40

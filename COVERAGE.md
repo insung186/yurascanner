@@ -1,7 +1,5 @@
 # YuraScanner 覆盖率采集功能
 
-本报告分两部分：
-
 1. **实现报告** —— 做了什么、为什么这么做、改了哪些代码、怎么改的
 2. **使用手册** —— 怎么跑 `--coverage`、怎么看报告、针对 novel-plus / shiyi-blog 的具体命令、常见问题
 
@@ -90,8 +88,8 @@
 
 对应代码：
 
-- `@/home/coco/workspace/yurascanner/src/common-utils/page-wrapper.js:53-71` —— `restrictNavigationToSameHost` 在`skipPuppeteerRequestInterception` 为真时直接 return
-- `@/home/coco/workspace/yurascanner/src/coverage/interceptor.js:119-141` —— 请求阶段的跨域终止逻辑
+- `@/yurascanner/src/common-utils/page-wrapper.js:53-71` —— `restrictNavigationToSameHost` 在`skipPuppeteerRequestInterception` 为真时直接 return
+- `@/yurascanner/src/coverage/interceptor.js:119-141` —— 请求阶段的跨域终止逻辑
 
 ### 3.2 sendBeacon 的 `text/plain` 陷阱
 
@@ -103,7 +101,7 @@
 
 对应代码：
 
-- `@/home/coco/workspace/yurascanner/src/coverage/client-snippet.js` —— 分批序列化 changed coverage entries；fetch 成功后才更新发送签名；sendBeacon 使用 text/plain 规避 preflight
+- `@/yurascanner/src/coverage/client-snippet.js` —— 分批序列化 changed coverage entries；fetch 成功后才更新发送签名；sendBeacon 使用 text/plain 规避 preflight
 
 ### 3.3 必须剥掉某些响应头
 
@@ -116,7 +114,7 @@
 | `Content-Security-Policy`             | 目标站如果用了 `script-src 'self' 'sha256-xxx'`，插桩后的哈希变了，浏览器直接 block |
 | `Content-Security-Policy-Report-Only` | 同上，会产生大量假报告                                       |
 
-对应代码：`@/home/coco/workspace/yurascanner/src/coverage/interceptor.js:181-189`
+对应代码：`@/yurascanner/src/coverage/interceptor.js:181-189`
 
 ### 3.4 Page 重建（goto recovery）后的重新挂接
 
@@ -126,9 +124,9 @@
 
 对应代码：
 
-- `@/home/coco/workspace/yurascanner/src/common-utils/page-wrapper.js:24-33` —— 字段定义
-- `@/home/coco/workspace/yurascanner/src/common-utils/page-wrapper.js:94-103` —— `goto()` 内部调用
-- `@/home/coco/workspace/yurascanner/src/main.js:127-129` —— `main.js` 把回调绑过去
+- `@/yurascanner/src/common-utils/page-wrapper.js:24-33` —— 字段定义
+- `@/yurascanner/src/common-utils/page-wrapper.js:94-103` —— `goto()` 内部调用
+- `@/yurascanner/src/main.js:127-129` —— `main.js` 把回调绑过去
 
 ### 3.5 主动 flush 页面 coverage
 
@@ -149,11 +147,11 @@
 
 每条路径都先 `await coverage.flushAndSave()`，再 `coverage.teardown()`，再 `process.exit()`。
 
-对应代码：`@/home/coco/workspace/yurascanner/src/main.js:44-70`
+对应代码：`@/yurascanner/src/main.js:44-70`
 
 ### 3.7 只插桩同源 + 看上去是 JS 的响应
 
-**判定规则**（见 `@/home/coco/workspace/yurascanner/src/coverage/interceptor.js:22-46`）：
+**判定规则**（见 `@/yurascanner/src/coverage/interceptor.js:22-46`）：
 
 - URL 的 hostname 必须在 `hostnames` 白名单里（默认是 `startUrl` 的 host，可通过 `--coverage-host` 追加）
 - `resourceType === 'Script'` **或** `Content-Type` 含 `javascript / ecmascript / jsx / mjs` **或** URL 路径以 `.js / .mjs / .cjs` 结尾
@@ -188,15 +186,15 @@ CDN 的 `cdn.jsdelivr.net`、Google Analytics 这些第三方 JS **不会**被�
 
 ### 4.2 新增模块 `src/coverage/`
 
-| 文件 | 作用 |
-| ---- | ---- |
-| `@/home/coco/workspace/yurascanner/src/coverage/instrumenter.js` | 封装 `istanbul-lib-instrument`，加 sha1 内存缓存；同一份源码只插桩一次 |
-| `@/home/coco/workspace/yurascanner/src/coverage/client-snippet.js` | 注入到每个新文档；分批上报 `window.__coverage__`；暴露 `window.__ys_flush_coverage__` 给 Puppeteer 主动 flush |
-| `@/home/coco/workspace/yurascanner/src/coverage/server.js` | 纯 `http` 模块起的本地 sink，默认监听 `127.0.0.1:9753/__coverage__`；带 CORS 头、体积上限 |
-| `@/home/coco/workspace/yurascanner/src/coverage/collector.js` | 聚合 coverage；同一文件多次上报时对命中数取最大值，避免重复 flush 放大计数 |
-| `@/home/coco/workspace/yurascanner/src/coverage/interceptor.js` | 挂 CDP `Fetch`，请求阶段处理跨 host 策略，响应阶段对同源 JS 插桩后 fulfill |
-| `@/home/coco/workspace/yurascanner/src/coverage/index.js` | 高层入口 `setupCoverage`；暴露 `attachToPage` / `flushFromPages` / `flushAndSave` / `teardown` |
-| `@/home/coco/workspace/yurascanner/src/coverage/full-source-summary.js` | 全源码统计命令；读取 coverage JSON + 源码目录，把未加载源码文件计为 0 覆盖 |
+| 文件                                                | 作用                                                         |
+| --------------------------------------------------- | ------------------------------------------------------------ |
+| `@/yurascanner/src/coverage/instrumenter.js`        | 封装 `istanbul-lib-instrument`，加 sha1 内存缓存；同一份源码只插桩一次 |
+| `@/yurascanner/src/coverage/client-snippet.js`      | 注入到每个新文档；分批上报 `window.__coverage__`；暴露 `window.__ys_flush_coverage__` 给 Puppeteer 主动 flush |
+| `@/yurascanner/src/coverage/server.js`              | 纯 `http` 模块起的本地 sink，默认监听 `127.0.0.1:9753/__coverage__`；带 CORS 头、体积上限 |
+| `@/yurascanner/src/coverage/collector.js`           | 聚合 coverage；同一文件多次上报时对命中数取最大值，避免重复 flush 放大计数 |
+| `@/yurascanner/src/coverage/interceptor.js`         | 挂 CDP `Fetch`，请求阶段处理跨 host 策略，响应阶段对同源 JS 插桩后 fulfill |
+| `@/yurascanner/src/coverage/index.js`               | 高层入口 `setupCoverage`；暴露 `attachToPage` / `flushFromPages` / `flushAndSave` / `teardown` |
+| `@/yurascanner/src/coverage/full-source-summary.js` | 全源码统计命令；读取 coverage JSON + 源码目录，把未加载源码文件计为 0 覆盖 |
 
 ### 4.3 改动的现有文件
 
@@ -279,15 +277,8 @@ async goto(url) {
 
 #### 其他
 
-- `@/home/coco/workspace/yurascanner/.nycrc.json` —— 告诉 `nyc` 用 `.nyc_output` 读、`./coverage` 写，启用 `text-summary` + `html` + `lcov` + `json-summary`，并识别 `.vue` / `.ts` 等扩展
-- `@/home/coco/workspace/yurascanner/.gitignore` —— 忽略 `node_modules/`、根目录 coverage 产物、四项目 `.nyc_output-*` / `coverage-*` 产物和 `coverage-runs/`，避免误提交结果文件
-- `@/home/coco/workspace/yurascanner/package.json` —— 增加 `coverage:full-source` 脚本
-
-### 4.4 仓库维护
-
-- 把 HEAD `989297f` commit 里引入的 `node_modules/`（5607 个文件）从 git 追踪中摘除
-- 用 `git filter-repo --path node_modules --invert-paths` 重写历史，把 `node_modules/` 从**所有历史 commit** 里剔除
-- `.git` 目录体积：**134 MB → 68 MB**
+- `@/yurascanner/.nycrc.json` —— 告诉 `nyc` 用 `.nyc_output` 读、`./coverage` 写，启用 `text-summary` + `html` + `lcov` + `json-summary`，并识别 `.vue` / `.ts` 等扩展
+- `@/yurascanner/package.json` —— 增加 `coverage:full-source` 脚本
 
 ## 5. 验证
 
@@ -310,14 +301,6 @@ async goto(url) {
 
    `unused()` 被正确标记为未覆盖，`greet()` 的两条分支都被命中。全链路通。
 
-5. 测试完毕，`/tmp/ys_fixture/` 清理删除（不入仓库）。
-
-## 6. 当前使用重点
-
-- 常规 Istanbul HTML/LCOV 报告：`npx nyc report --temp-dir <.nyc_output-target> --report-dir <coverage-target>`。
-- 全源码统计：`npm run coverage:full-source -- --coverage-base <coverage-runs/RUN_ID>`。
-- 四个历史 coverage 产物不要覆盖；新测试一律写入 `coverage-runs/<RUN_ID>/`。
-
 ---
 
 # 第二部分：使用手册
@@ -326,27 +309,15 @@ async goto(url) {
 
 这次 coverage 测试的目标不是测试被测应用本身，而是用 Istanbul 覆盖率衡量 **YuraScanner 实际走到了哪些前端源码**。因此需要同时看两类数据：
 
-| 数据 | 说明 | 适用场景 |
-| ---- | ---- | -------- |
-| `nyc report` | 只统计浏览器实际加载并上报过的文件 | 看已加载文件内部哪些行/分支/函数被命中 |
-| `coverage:full-source` | 读取 coverage JSON + 源码目录，把未加载源码文件也按 0 覆盖计入 | 衡量整个项目源码的真实覆盖率 |
-
-**不要覆盖既有产物**：仓库中已有这些结果目录，后续测试命令一律写入新的时间戳目录。
-本轮测试不要执行 `npm run coverage:clean`；该脚本只适合清理默认 `.nyc_output` / `coverage` 目录，不适合作为四项目回归测试前置步骤。
-
-- `.nyc_output-novel-admin`
-- `.nyc_output-novel-front`
-- `.nyc_output-shiyi-admin`
-- `.nyc_output-shiyi-front`
-- `coverage-novel-admin`
-- `coverage-novel-front`
-- `coverage-shiyi-admin`
-- `coverage-shiyi-front`
+| 数据                   | 说明                                                         | 适用场景                               |
+| ---------------------- | ------------------------------------------------------------ | -------------------------------------- |
+| `nyc report`           | 只统计浏览器实际加载并上报过的文件                           | 看已加载文件内部哪些行/分支/函数被命中 |
+| `coverage:full-source` | 读取 coverage JSON + 源码目录，把未加载源码文件也按 0 覆盖计入 | 衡量整个项目源码的真实覆盖率           |
 
 推荐本次测试目录：
 
 ```bash
-cd /home/coco/workspace/yurascanner
+cd /yurascanner
 RUN_ID="$(date +%Y%m%d-%H%M%S)"
 COV_BASE="coverage-runs/${RUN_ID}"
 mkdir -p "${COV_BASE}"
@@ -362,19 +333,12 @@ coverage-runs/<RUN_ID>/logs/<target>.log
 
 ## 2. 从源码确认的四个目标
 
-| target | 访问地址 | 源码根目录 | 技术栈 | 说明 |
-| ------ | -------- | ---------- | ------ | ---- |
-| `shiyi-admin` | `http://127.0.0.1:3000/login` | `/home/coco/workspace/cve/shiyi-blog/blog-admin/src` | Vite + Vue3 + TS | `.env.development` 配置端口 3000，API 代理到 `http://localhost:8800/` |
-| `shiyi-front` | `http://127.0.0.1:3001/` | `/home/coco/workspace/cve/shiyi-blog/blog-web/src` | Vite + Vue2 + JS | `vite.config.js` 读取 `VITE_APP_PORT`；建议测试时显式覆盖为 3001，避免和后台前端 3000 冲突 |
-| `novel-admin` | `http://127.0.0.1:8088/login` | `/home/coco/workspace/cve/novel-plus/novel-admin/src/main/resources/static` | Spring Boot + Thymeleaf + Layui | `application.yml` 端口 8088，开发配置中默认登录展示账号 `admin` / `111111` |
-| `novel-front` | `http://127.0.0.1:8083/` | `/home/coco/workspace/cve/novel-plus/novel-front/src/main/resources/static` | Spring Boot + Thymeleaf + 静态 JS | `application.yml` 端口 8083，重点统计 `/javascript/` 和 `/mobile/js/` 下的一方 JS |
-
-后端依赖从源码配置确认：
-
-| 项目 | MySQL | Redis |
-| ---- | ----- | ----- |
-| shiyi-blog | `127.0.0.1:3307/shiyi_blog`，root/root123456 | `127.0.0.1:6380` |
-| novel-plus | `127.0.0.1:3306/novel_plus`，root/test123456 | `127.0.0.1:6379`，password test123456 |
+| target        | 访问地址                      | 源码根目录                                              | 技术栈                            | 说明                                                         |
+| ------------- | ----------------------------- | ------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------ |
+| `shiyi-admin` | `http://127.0.0.1:3000/login` | `/cve/shiyi-blog/blog-admin/src`                        | Vite + Vue3 + TS                  | `.env.development` 配置端口 3000，API 代理到 `http://localhost:8800/` |
+| `shiyi-front` | `http://127.0.0.1:3001/`      | `/cve/shiyi-blog/blog-web/src`                          | Vite + Vue2 + JS                  | `vite.config.js` 读取 `VITE_APP_PORT`                        |
+| `novel-admin` | `http://127.0.0.1:8088/login` | `/cve/novel-plus/novel-admin/src/main/resources/static` | Spring Boot + Thymeleaf + Layui   | `application.yml` 端口 8088，开发配置中默认登录展示账号 `admin` / `admin` |
+| `novel-front` | `http://127.0.0.1:8083/`      | `/cve/novel-plus/novel-front/src/main/resources/static` | Spring Boot + Thymeleaf + 静态 JS | `application.yml` 端口 8083，重点统计 `/javascript/` 和 `/mobile/js/` 下的一方 JS |
 
 ## 3. YuraScanner coverage CLI 选项
 
@@ -446,217 +410,143 @@ npm run coverage:full-source -- \
   --output "${COV_BASE}/full-source-summary.json"
 ```
 
-## 5. 环境启动命令
+## 5. 测试流程
 
-### 5.1 shiyi-blog 后端、前端
-
-启动依赖：
+### 5.1 准备本轮测试目录
 
 ```bash
-cd /home/coco/workspace/cve/shiyi-blog
-docker compose up -d mysql redis
-```
-
-如果本机第一次启动，需要先导入数据库；SQL 文件在项目根目录：
-
-```bash
-cd /home/coco/workspace/cve/shiyi-blog
-mysql -h127.0.0.1 -P3307 -uroot -proot123456 -e 'CREATE DATABASE IF NOT EXISTS shiyi_blog DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;'
-mysql -h127.0.0.1 -P3307 -uroot -proot123456 shiyi_blog < mj-blog.sql
-```
-
-启动后端 API：
-
-```bash
-cd /home/coco/workspace/cve/shiyi-blog/blog
-mvn -pl mojian-server -am spring-boot:run
-```
-
-启动后台前端（3000）：
-
-```bash
-cd /home/coco/workspace/cve/shiyi-blog/blog-admin
-npm install
-npm run dev -- --host 0.0.0.0 --port 3000
-```
-
-启动门户前端（3001）：
-
-```bash
-cd /home/coco/workspace/cve/shiyi-blog/blog-web
-npm install
-VITE_APP_PORT=3001 npm run dev -- --host 0.0.0.0 --port 3001
-```
-
-健康检查：
-
-```bash
-curl -I http://127.0.0.1:8800/
-curl -I http://127.0.0.1:3000/login
-curl -I http://127.0.0.1:3001/
-```
-
-### 5.2 novel-plus 前台、后台
-
-Novel-Plus 源码未提供根目录 `docker-compose.yml`。请确保 MySQL/Redis 已按源码配置启动：
-
-```text
-MySQL: 127.0.0.1:3306 / novel_plus / root / test123456
-Redis: 127.0.0.1:6379 / password test123456
-```
-
-如果本机第一次启动，需要先导入数据库：
-
-```bash
-cd /home/coco/workspace/cve/novel-plus
-mysql -h127.0.0.1 -P3306 -uroot -ptest123456 -e 'CREATE DATABASE IF NOT EXISTS novel_plus DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;'
-mysql -h127.0.0.1 -P3306 -uroot -ptest123456 novel_plus < doc/sql/novel_plus.sql
-```
-
-启动前台（8083）：
-
-```bash
-cd /home/coco/workspace/cve/novel-plus
-mvn -pl novel-front -am spring-boot:run
-```
-
-启动后台（8088）：
-
-```bash
-cd /home/coco/workspace/cve/novel-plus
-mvn -pl novel-admin -am spring-boot:run
-```
-
-健康检查：
-
-```bash
-curl -I http://127.0.0.1:8083/
-curl -I http://127.0.0.1:8088/login
-```
-
-## 6. 推荐测试流程
-
-### 6.1 准备本轮测试目录
-
-```bash
-cd /home/coco/workspace/yurascanner
+cd /yurascanner
 RUN_ID="$(date +%Y%m%d-%H%M%S)"
 COV_BASE="coverage-runs/${RUN_ID}"
 mkdir -p "${COV_BASE}/logs"
 printf 'RUN_ID=%s\nCOV_BASE=%s\n' "${RUN_ID}" "${COV_BASE}" | tee "${COV_BASE}/run.env"
 ```
 
-### 6.2 shiyi-admin 扫描 + 报告
+### 5.2 shiyi-admin 扫描 + 报告
 
 后台前端是 Vite dev server，同源脚本路径通常是 `/src/...`，Istanbul key 会包含 `.vue` / `.ts` 源文件。登录表单默认值是 `admin` / `123456`，但有滑块验证码，自动登录是否成功取决于 YuraScanner 是否能处理当前 DOM。
 
 ```bash
-cd /home/coco/workspace/yurascanner
-source "$(ls -1dt coverage-runs/*/run.env | head -n1)"
+cd /yurascanner
+source "${COV_BASE}/run.env"
 
-./src/main.js http://127.0.0.1:3000/login \
-  --headless \
-  --autotask \
-  --no-attack \
-  -t 20 \
-  --username admin \
-  --password 123456 \
-  --coverage \
-  --coverage-output "${COV_BASE}/.nyc_output-shiyi-admin" \
-  --coverage-port 9753 \
-  2>&1 | tee "${COV_BASE}/logs/shiyi-admin.log"
+yurascanner http://localhost:3000/ \
+    -u admin -p 123456 \
+    --autotask --headless --screenshot \
+    -m MiniMax-M2.7 --model-endpoint https://api.minimaxi.com/v1 \
+    --coverage --coverage-output "${COV_BASE}/.nyc_output-shiyi-admin" \
+    --coverage-port 9753 \
+    --coverage-verbose \
+    2>&1 | tee "${COV_BASE}/logs/outputs-shiyi-admin.txt"
 
-npx nyc report \
-  --temp-dir "${COV_BASE}/.nyc_output-shiyi-admin" \
-  --report-dir "${COV_BASE}/coverage-shiyi-admin"
+npx nyc report --temp-dir "${COV_BASE}/.nyc_output-shiyi-admin" \
+    --report-dir "${COV_BASE}/coverage-shiyi-admin" \
+    --include '**/src/**' \
+    --exclude '**/*.d.ts' \
+    --exclude '**/auto-imports*' \
+    --exclude '**/node_modules/**' \
+    --reporter=html --reporter=lcov --reporter=text-summary
 ```
 
-### 6.3 shiyi-front 扫描 + 报告
-
-门户前端建议固定在 3001，避免和后台前端 3000 冲突。`blog-web/.env.development` 默认写的是 3000，所以启动命令需要显式覆盖 `VITE_APP_PORT=3001`。
+### 5.3 shiyi-front 扫描 + 报告
 
 ```bash
-cd /home/coco/workspace/yurascanner
-source "$(ls -1dt coverage-runs/*/run.env | head -n1)"
+cd /yurascanner
+source "${COV_BASE}/run.env"
 
-./src/main.js http://127.0.0.1:3001/ \
-  --headless \
-  --autotask \
-  --no-attack \
-  -t 20 \
-  --coverage \
-  --coverage-output "${COV_BASE}/.nyc_output-shiyi-front" \
-  --coverage-port 9754 \
-  2>&1 | tee "${COV_BASE}/logs/shiyi-front.log"
+yurascanner http://localhost:3001/ \
+    --autotask --headless \
+    -m MiniMax-M2.7 --model-endpoint https://api.minimaxi.com/v1 \
+    --coverage --coverage-output "${COV_BASE}/.nyc_output-shiyi-front" \
+    --coverage-port 9754 \
+    --coverage-verbose \
+    2>&1 | tee "${COV_BASE}/logs/outputs-shiyi-front.txt"
 
-npx nyc report \
-  --temp-dir "${COV_BASE}/.nyc_output-shiyi-front" \
-  --report-dir "${COV_BASE}/coverage-shiyi-front"
+npx nyc report --temp-dir "${COV_BASE}/.nyc_output-shiyi-front" \
+    --report-dir "${COV_BASE}/coverage-shiyi-front" \
+    --include '**/src/**' \
+    --exclude '**/*.d.ts' \
+    --exclude '**/auto-imports*' \
+    --exclude '**/node_modules/**' \
+    --reporter=html --reporter=lcov --reporter=text-summary
 ```
 
-### 6.4 novel-admin 扫描 + 报告
+### 5.4 novel-admin 扫描 + 报告
 
 后台静态资源里第三方库很多，尤其 Layui、wangEditor、echarts、jquery、bootstrap、vue 等；不排除这些库会导致插桩体积暴涨甚至 OOM。建议只统计一方业务 JS。
 
 ```bash
-cd /home/coco/workspace/yurascanner
-source "$(ls -1dt coverage-runs/*/run.env | head -n1)"
+cd /yurascanner
+source "${COV_BASE}/run.env"
 
-./src/main.js http://127.0.0.1:8088/login \
-  --headless \
-  --autotask \
-  --no-attack \
-  -t 20 \
-  --username admin \
-  --password 111111 \
-  --coverage \
-  --coverage-output "${COV_BASE}/.nyc_output-novel-admin" \
-  --coverage-port 9755 \
-  --coverage-exclude '\.min\.js,/layuimini/lib/,/layui/,/wangEditor/,/js/plugins/,/layuimini/js/lay-module/echarts/,/layuimini/js/lay-module/layuimini/,/js/jquery,/js/bootstrap,/js/vue,/js/layui\.js,/js/lay/' \
-  2>&1 | tee "${COV_BASE}/logs/novel-admin.log"
+yurascanner http://localhost:8088/login \
+    -u admin -p admin \
+    --autotask --headless \
+    -m MiniMax-M2.7 --model-endpoint https://api.minimaxi.com/v1 \
+    --coverage --coverage-output "${COV_BASE}/.nyc_output-novel-admin" \
+    --coverage-port 9755 \
+    --coverage-exclude '\.min\.js,/layuimini/lib/,/layui/,/wangEditor/,/js/plugins/,/layuimini/js/lay-module/echarts/,/layuimini/js/lay-module/layuimini/,/js/jquery,/js/bootstrap,/js/vue,/js/layui\.js,/js/lay/' \
+    --coverage-verbose \
+    2>&1 | tee "${COV_BASE}/logs/outputs-novel-admin.txt"
 
-npx nyc report \
-  --temp-dir "${COV_BASE}/.nyc_output-novel-admin" \
-  --report-dir "${COV_BASE}/coverage-novel-admin"
+npx nyc report --temp-dir "${COV_BASE}/.nyc_output-novel-admin" \
+    --report-dir "${COV_BASE}/coverage-novel-admin" \
+    --include '**/js/**' \
+    --include '**/layuimini/js/lay-config.js' \
+    --exclude '**/*.min.js' \
+    --exclude '**/layui/**' \
+    --exclude '**/layuimini/lib/**' \
+    --exclude '**/layuimini/js/lay-module/**' \
+    --exclude '**/wangEditor/**' \
+    --exclude '**/js/plugins/**' \
+    --exclude '**/js/jquery*' \
+    --exclude '**/js/bootstrap*' \
+    --exclude '**/js/vue*' \
+    --reporter=html --reporter=lcov --reporter=text-summary
 ```
 
-### 6.5 novel-front 扫描 + 报告
+### 5.5 novel-front 扫描 + 报告
 
-前台的一方 JS 主要在运行时 URL `/javascript/` 和 `/mobile/js/` 下。报告生成时不需要额外 include；全源码统计脚本已经按源码根目录做了映射。
+前台的一方 JS 主要在运行时 URL `/javascript/` 和 `/mobile/js/` 下。
 
 ```bash
-cd /home/coco/workspace/yurascanner
-source "$(ls -1dt coverage-runs/*/run.env | head -n1)"
+cd /yurascanner
+source "${COV_BASE}/run.env"
 
-./src/main.js http://127.0.0.1:8083/ \
-  --headless \
-  --autotask \
-  --no-attack \
-  -t 20 \
-  --coverage \
-  --coverage-output "${COV_BASE}/.nyc_output-novel-front" \
-  --coverage-port 9756 \
-  --coverage-exclude '\.min\.js,/layui/,/wangEditor/,jquery,easyui' \
-  2>&1 | tee "${COV_BASE}/logs/novel-front.log"
+yurascanner http://localhost:8083/ \
+    --autotask --headless \
+    -m MiniMax-M2.7 --model-endpoint https://api.minimaxi.com/v1 \
+    --coverage --coverage-output "${COV_BASE}/.nyc_output-novel-front" \
+    --coverage-port 9756 \
+    --coverage-exclude '\.min\.js,/layui/,/wangEditor/,jquery,easyui' \
+    --coverage-verbose \
+    2>&1 | tee "${COV_BASE}/logs/outputs-novel-front.txt"
 
-npx nyc report \
-  --temp-dir "${COV_BASE}/.nyc_output-novel-front" \
-  --report-dir "${COV_BASE}/coverage-novel-front"
+npx nyc report --temp-dir "${COV_BASE}/.nyc_output-novel-front" \
+    --report-dir "${COV_BASE}/coverage-novel-front" \
+    --include '**/javascript/**' \
+    --include '**/mobile/js/**' \
+    --exclude '**/*.min.js' \
+    --exclude '**/layui/**' \
+    --exclude '**/wangEditor/**' \
+    --exclude '**/*jquery*' \
+    --exclude '**/*easyui*' \
+    --reporter=html --reporter=lcov --reporter=text-summary
 ```
 
-### 6.6 汇总全源码覆盖率
+### 5.6 汇总全源码覆盖率
 
 ```bash
-cd /home/coco/workspace/yurascanner
-source "$(ls -1dt coverage-runs/*/run.env | head -n1)"
+cd /yurascanner
+source "${COV_BASE}/run.env"
 
 npm run coverage:full-source -- \
-  --coverage-base "${COV_BASE}"
+    --coverage-base "${COV_BASE}"
 
 npm run coverage:full-source -- \
-  --coverage-base "${COV_BASE}" \
-  --format json \
-  --output "${COV_BASE}/full-source-summary.json"
+    --coverage-base "${COV_BASE}" \
+    --format json \
+    --output "${COV_BASE}/full-source-summary.json"
 ```
 
 打开四个 HTML 报告：
@@ -668,7 +558,7 @@ xdg-open "${COV_BASE}/coverage-novel-admin/index.html"
 xdg-open "${COV_BASE}/coverage-novel-front/index.html"
 ```
 
-## 7. 如何判断测试是否有效
+## 6. 如何判断测试是否有效
 
 扫描结束时关注这一行：
 
@@ -676,13 +566,13 @@ xdg-open "${COV_BASE}/coverage-novel-front/index.html"
 [coverage] saved ... (files=N, beacons=N, bytes=N, instrumented=N, cached=N, failed=N)
 ```
 
-| 字段 | 判断标准 |
-| ---- | -------- |
+| 字段           | 判断标准                                                     |
+| -------------- | ------------------------------------------------------------ |
 | `instrumented` | 必须大于 0；否则没有脚本被插桩，通常是 host/端口或 Content-Type 判断问题 |
-| `beacons` | 应明显大于 1；如果长期是 1，说明周期 flush / 交互 flush 没起作用或页面一直未执行 snippet |
-| `files` | 应接近本轮实际加载的一方 JS 文件数；为 0 说明没有有效 coverage payload |
-| `bytes` | 不能只有 2 字节；`{}` 通常表示没有 coverage 数据 |
-| `failed` | 可以少量存在；过大说明某些 JS 语法无法被 Istanbul 解析，需根据日志增加 exclude |
+| `beacons`      | 应明显大于 1；如果长期是 1，说明周期 flush / 交互 flush 没起作用或页面一直未执行 snippet |
+| `files`        | 应接近本轮实际加载的一方 JS 文件数；为 0 说明没有有效 coverage payload |
+| `bytes`        | 不能只有 2 字节；`{}` 通常表示没有 coverage 数据             |
+| `failed`       | 可以少量存在；过大说明某些 JS 语法无法被 Istanbul 解析，需根据日志增加 exclude |
 
 再看全源码统计：
 
@@ -696,86 +586,7 @@ npm run coverage:full-source -- --coverage-base "${COV_BASE}"
 - `loaded`：本次扫描实际加载并上报 coverage 的源码文件数。
 - `missing`：源码目录中完全未加载的文件数。
 - `source %`：把未加载文件也计为 0 后的整体行覆盖率。
-- `largest unloaded source files`：下一轮应该重点设计任务/入口覆盖的文件。
-
-## 8. 常见问题排查
-
-### 8.1 `instrumented=0`
-
-检查：
-
-```bash
-curl -I <start-url>
-```
-
-确认 start URL 和脚本 URL 的 hostname 一致。`--coverage-host` 只匹配 hostname，不匹配端口；例如 `127.0.0.1:3000` 和 `127.0.0.1:8800` 的 hostname 都是 `127.0.0.1`。
-
-排障时可临时加：
-
-```bash
---coverage-verbose
-```
-
-### 8.2 `beacons=0` 或 `files=0`
-
-先确认 coverage sink 端口未被占用：
-
-```bash
-ss -ltnp | grep -E ':9753|:9754|:9755|:9756' || true
-```
-
-如果端口占用，换一个 `--coverage-port`。并行跑四个扫描时，每个扫描必须用不同端口。
-
-### 8.3 Novel-Plus 后台 OOM 或扫描极慢
-
-优先增加排除规则，不要打开 `--coverage-verbose` 和 `--screenshot`。推荐保留：
-
-```bash
---coverage-exclude '\.min\.js,/layuimini/lib/,/layui/,/wangEditor/,/js/plugins/,/layuimini/js/lay-module/echarts/,/layuimini/js/lay-module/layuimini/,/js/jquery,/js/bootstrap,/js/vue,/js/layui\.js,/js/lay/'
-```
-
-### 8.4 Vite `.vue` 文件报告缺失
-
-确认 `.nycrc.json` 包含 `.vue` / `.ts` 扩展，并且扫描的是 Vite dev server，而不是生产构建后的压缩 bundle。
-
-```bash
-cat .nycrc.json
-```
-
-### 8.5 登录失败但仍有 coverage
-
-coverage 衡量的是 YuraScanner 访问和交互到的前端代码。登录失败会降低覆盖率，但不代表 coverage 管线失败。判断管线是否成功，优先看 `instrumented`、`beacons`、`files` 和 `full-source` 的 `loaded`。
-
-## 9. 最小烟雾测试命令
-
-如果只想确认 coverage 管线是否能跑通，先跑最轻量的前台页面：
-
-```bash
-cd /home/coco/workspace/yurascanner
-RUN_ID="smoke-$(date +%Y%m%d-%H%M%S)"
-COV_BASE="coverage-runs/${RUN_ID}"
-mkdir -p "${COV_BASE}/logs"
-
-./src/main.js http://127.0.0.1:8083/ \
-  --headless \
-  --autotask \
-  --no-attack \
-  -t 5 \
-  --coverage \
-  --coverage-output "${COV_BASE}/.nyc_output-novel-front" \
-  --coverage-port 9760 \
-  --coverage-exclude '\.min\.js,/layui/,/wangEditor/,jquery,easyui' \
-  2>&1 | tee "${COV_BASE}/logs/smoke-novel-front.log"
-
-npx nyc report \
-  --temp-dir "${COV_BASE}/.nyc_output-novel-front" \
-  --report-dir "${COV_BASE}/coverage-novel-front"
-
-npm run coverage:full-source -- \
-  --coverage-base "${COV_BASE}" \
-  --target novel-front
-```
 
 ---
 
-**当前覆盖率功能代码位置**：`@/home/coco/workspace/yurascanner/src/coverage/`
+**当前覆盖率功能代码位置**：`@/yurascanner/src/coverage/`

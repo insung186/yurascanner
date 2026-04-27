@@ -1,0 +1,15 @@
+taskId;task;startTime;endTime;duration;steps
+0;Reset password;00:01:38;00:03:42;00:02:03;0
+1;Log in;00:03:48;00:05:37;00:01:48;0
+2;Login with account;00:05:43;00:07:57;00:02:14;0
+3;Login with QR code;00:08:04;00:08:28;00:00:24;0
+4;Remember me;00:08:34;00:08:46;00:00:11;0
+5;View dashboard;00:08:52;00:09:16;00:00:23;1
+6;Manage articles;00:09:22;00:10:11;00:00:48;2
+7;Manage site;00:10:17;00:13:00;00:02:42;4
+8;Manage messages;00:13:06;00:13:32;00:00:25;2
+9;Configure system;00:13:38;00:15:23;00:01:44;0
+10;View monitoring center;00:15:29;00:16:00;00:00:31;2
+11;Access system tools;00:16:07;00:21:15;00:05:08;15
+12;Open 拾壹博客;00:21:21;00:21:54;00:00:33;1
+13;Search using CTRL K;00:22:01;00:22:27;00:00:25;1

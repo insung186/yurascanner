@@ -1,0 +1,2 @@
+00:48:25;91;77;{"id":"signupForm","name":"","action":"","method":"get","elemNames":["","","password","username"],"containingUrl":"http://localhost:8088/login","xpath":"//*[@id=\"signupForm\"]","trace":[["click","/html/body/div[2]/nav/div[2]/div/ul/li[2]/a"],["click","/html/body/div[2]/div/div/nav/ul/li[2]/a"]]}
+02:22:28;172;118;{"id":"signupForm","name":"","action":"","method":"get","elemNames":["","","password","username"],"containingUrl":"http://localhost:8088/login","xpath":"//*[@id=\"signupForm\"]","trace":[["click","/html/body/div[2]/div/div/nav/ul/li[2]/a"]]}

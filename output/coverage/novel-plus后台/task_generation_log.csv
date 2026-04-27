@@ -1,0 +1,58 @@
+taskId;task;elapsedTime
+0;Manage basic settings;00:01:12
+1;Manage data dictionary;00:01:12
+2;Manage files;00:01:12
+3;Manage system;00:01:12
+4;Monitor system;00:01:12
+5;Use development tools;00:01:12
+6;Manage website;00:01:12
+7;Manage news;00:01:12
+8;Manage members;00:01:12
+9;Manage authors;00:01:12
+10;Manage novels;00:01:12
+11;Manage orders;00:01:12
+12;Collapse menu;00:01:12
+13;View personal info;00:01:12
+14;Log out;00:01:12
+15;Go to home;00:01:12
+16;Close operation;00:01:12
+17;Access super admin panel;00:01:12
+18;管理用户;00:01:36
+19;管理角色;00:01:36
+20;管理系统菜单;00:01:36
+21;管理部门;00:01:36
+22;管理数据权限;00:01:36
+23;View online users;00:02:15
+24;View system logs;00:02:15
+25;Monitor runtime;00:02:15
+26;Monitor system;00:02:15
+27;Access Swagger;00:02:37
+28;Generate code;00:02:37
+29;Use development tools;00:02:37
+30;Generate Swagger code;00:02:37
+31;View website information;00:03:18
+32;Explore novel recommendations;00:03:18
+33;Edit friend links;00:03:18
+34;Open website management;00:03:18
+35;Add category;00:04:32
+36;Edit category;00:04:32
+37;Delete category;00:04:32
+38;View news list;00:04:32
+39;Add news;00:04:32
+40;Edit news;00:04:32
+41;Delete news;00:04:32
+42;View member list;00:05:15
+43;Submit member feedback;00:05:15
+44;Manage member list and feedback;00:05:15
+45;Manage invitation codes;00:05:54
+46;List authors;00:05:54
+47;Manage writers;00:05:54
+48;查看小说列表;00:07:59
+49;管理评论;00:07:59
+50;管理小说;00:07:59
+51;View order list;00:08:40
+52;Manage orders;00:08:40
+53;Log in;00:09:21
+54;Locate current tab;00:10:03
+55;Close all tabs;00:10:03
+56;Close other tabs;00:10:03

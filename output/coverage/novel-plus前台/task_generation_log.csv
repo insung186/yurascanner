@@ -1,0 +1,136 @@
+taskId;task;elapsedTime
+0;View my bookshelf;00:00:39
+1;Log in;00:00:39
+2;Register;00:00:39
+3;Go to main page;00:00:39
+4;Browse all works;00:00:39
+5;View rankings;00:00:39
+6;Recharge;00:00:39
+7;Visit author area;00:00:39
+8;Register now;00:00:39
+9;Visit mobile site;00:00:39
+10;Go to website homepage;00:00:39
+11;Submit feedback;00:00:39
+12;Download client;00:00:39
+13;登录;00:00:58
+14;阅读小说;00:01:12
+15;阅读小说;00:01:12
+16;阅读小说;00:01:12
+17;阅读小说;00:01:12
+18;阅读新闻;00:01:12
+19;阅读新闻;00:01:12
+20;查看作者;00:01:12
+21;查看作者;00:01:12
+22;查看更多;00:01:12
+23;查看作者;00:01:12
+24;浏览分类;00:01:12
+25;阅读章节;00:01:12
+26;阅读章节;00:01:12
+27;阅读章节;00:01:12
+28;阅读章节;00:01:12
+29;阅读章节;00:01:12
+30;阅读章节;00:01:12
+31;阅读章节;00:01:12
+32;阅读章节;00:01:12
+33;选择分类;00:01:12
+34;Select male genre (男频);00:01:57
+35;Select female genre (女频);00:01:57
+36;Ignore gender filter (不限);00:01:57
+37;Select fantasy genre (玄幻奇幻);00:01:57
+38;Select wuxia genre (武侠仙侠);00:01:57
+39;Select urban romance genre (都市言情);00:01:57
+40;Select historical military genre (历史军事);00:01:57
+41;Select sci-fi horror genre (科幻灵异);00:01:57
+42;Select esports genre (网游竞技);00:01:57
+43;Filter ongoing series (连载中);00:01:57
+44;Filter completed series (已完结);00:01:57
+45;Set word count below 300k (30万字以下);00:01:57
+46;Set word count 300k–500k (30-50万字);00:01:57
+47;Set word count 500k–1M (50-100万字);00:01:57
+48;Set word count over 1M (100万字以上);00:01:57
+49;Show updates from last three days (三日内);00:01:57
+50;Show updates from last seven days (七日内);00:01:57
+51;Show updates from last half month (半月内);00:01:57
+52;Show updates from last month (一月内);00:01:57
+53;Sort by update time (更新时间);00:01:57
+54;Sort by total word count (总字数);00:01:57
+55;Sort by click count (点击量);00:01:57
+56;Go to next page (下一页);00:01:57
+57;Go to previous page (上一页);00:01:57
+58;View click ranking;00:02:12
+59;View new book ranking;00:02:12
+60;View update ranking;00:02:12
+61;View comment ranking;00:02:12
+62;Visit novel house;00:02:56
+63;View author info;00:02:56
+64;Expand list;00:02:56
+65;Start reading;00:02:56
+66;Add to bookshelf;00:02:56
+67;View full contents;00:02:56
+68;Write comment;00:02:56
+69;View all comments;00:02:56
+70;Submit comment;00:02:56
+71;Could you please provide the list of button labels?;00:03:13
+72;View news;00:03:26
+73;Read announcements;00:03:26
+74;Add a product;00:04:34
+75;Delete a comment;00:04:34
+76;Send an email;00:04:34
+77;Create an account;00:04:34
+78;Log in;00:04:34
+79;Log out;00:04:34
+80;Upload a file;00:04:34
+81;Download a report;00:04:34
+82;Print a page;00:04:34
+83;Share a post;00:04:34
+84;Export data;00:04:34
+85;Import data;00:04:34
+86;Preview a design;00:04:34
+87;View details;00:04:34
+88;Update profile;00:04:34
+89;Change password;00:04:34
+90;Reset password;00:04:34
+91;Subscribe to a newsletter;00:04:34
+92;Unsubscribe from a newsletter;00:04:34
+93;Add to cart;00:04:34
+94;Checkout;00:04:34
+95;Apply a coupon;00:04:34
+96;Search for an item;00:04:34
+97;Filter results;00:04:34
+98;Sort items;00:04:34
+99;Mark as favorite;00:04:34
+100;Like a post;00:04:34
+101;Leave a review;00:04:34
+102;Report an issue;00:04:34
+103;Request a refund;00:04:34
+104;Reply to a message;00:04:34
+105;Forward a message;00:04:34
+106;Archive a message;00:04:34
+107;Restore a message;00:04:34
+108;Invite a team member;00:04:34
+109;Remove a team member;00:04:34
+110;Assign a task;00:04:34
+111;Complete a task;00:04:34
+112;Reopen a task;00:04:34
+113;Start a video call;00:04:34
+114;End a video call;00:04:34
+115;Share screen;00:04:34
+116;Stop sharing screen;00:04:34
+117;Open settings;00:04:34
+118;Close settings;00:04:34
+119;Please provide the button labels.;00:04:55
+120;Browse fantasy novels;00:06:00
+121;Browse cultivation novels;00:06:00
+122;Browse urban novels;00:06:00
+123;Browse historical novels;00:06:00
+124;Browse gaming novels;00:06:00
+125;Browse sci-fi novels;00:06:00
+126;Browse female novels;00:06:00
+127;Browse completed novels;00:06:00
+128;View novel rankings;00:06:00
+129;Search novels;00:06:00
+130;View latest updates;00:06:00
+131;Switch to computer version;00:06:00
+132;View reading history;00:06:00
+133;Open bookshelf;00:06:00
+134;Close panel;00:06:00

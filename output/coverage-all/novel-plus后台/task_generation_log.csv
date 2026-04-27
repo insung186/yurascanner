@@ -1,0 +1,59 @@
+taskId;task;elapsedTime
+0;Manage basic settings;00:01:38
+1;Maintain data dictionary;00:01:38
+2;Manage files;00:01:38
+3;Configure system settings;00:01:38
+4;View system monitoring;00:01:38
+5;Use development tools;00:01:38
+6;Manage website;00:01:38
+7;Publish news;00:01:38
+8;Manage members;00:01:38
+9;Manage authors;00:01:38
+10;Manage novels;00:01:38
+11;Process orders;00:01:38
+12;Collapse menu;00:01:38
+13;Update personal profile;00:01:38
+14;Logout;00:01:38
+15;Go to homepage;00:01:38
+16;Close operation;00:01:38
+17;Access super admin panel;00:01:38
+18;Access basic, data dictionary, and files;00:01:38
+19;Manage users;00:02:08
+20;Manage roles;00:02:08
+21;Manage system menu;00:02:08
+22;Manage departments;00:02:08
+23;Manage data permissions;00:02:08
+24;Manage system;00:02:08
+25;查看在线用户;00:03:05
+26;查看系统日志;00:03:05
+27;查看运行监控;00:03:05
+28;查看系统监控;00:03:05
+29;Open Swagger UI;00:04:03
+30;Generate code;00:04:03
+31;Use Swagger code generation tool;00:04:03
+32;View website information;00:04:51
+33;Browse novel recommendations;00:04:51
+34;View friendly links;00:04:51
+35;Access website management;00:04:51
+36;Add a novel recommendation;00:04:51
+37;Edit website information;00:04:51
+38;Delete a friendly link;00:04:51
+39;Manage categories;00:05:21
+40;View news list;00:05:21
+41;Manage news;00:05:21
+42;View member list;00:05:47
+43;Submit member feedback;00:05:47
+44;Manage members;00:05:47
+45;Manage invitation codes;00:06:14
+46;View author list;00:06:14
+47;Manage writers;00:06:14
+48;View novel list;00:06:46
+49;Manage comments;00:06:46
+50;Manage novels;00:06:46
+51;查看订单列表;00:08:39
+52;管理订单;00:08:39
+53;访问订单详情;00:08:39
+54;Login;00:09:13
+55;Locate current tab;00:09:46
+56;Close all tabs;00:09:46
+57;Close other tabs;00:09:46

@@ -1,0 +1,69 @@
+taskId;task;elapsedTime
+0;Visit the blog;00:00:55
+1;Go to the homepage;00:00:55
+2;Browse article archive;00:00:55
+3;Read short messages (说说);00:00:55
+4;Check hot search topics;00:00:55
+5;View photo album;00:00:55
+6;Leave a message on the message board;00:00:55
+7;Visit friends links;00:00:55
+8;Read about the site;00:00:55
+9;Search for content;00:00:55
+10;Read more articles;00:00:55
+11;Add a QQ contact;00:00:55
+12;Join a QQ group;00:00:55
+13;Send an email;00:00:55
+14;Add a WeChat contact;00:00:55
+15;Start a chat;00:00:55
+16;Switch website theme;00:00:55
+17;Download resource software;00:00:55
+18;Access Neat-Admin;00:00:55
+19;Archive;00:01:49
+20;Categorize;00:01:49
+21;Tag;00:01:49
+22;Select 2024;00:01:49
+23;Open Neat-Admin;00:01:49
+24;Search on Baidu;00:02:29
+25;Search on Google;00:02:29
+26;View Gitee trending;00:02:29
+27;View GitHub trending;00:02:29
+28;View Weibo hot search;00:02:29
+29;View Zhihu hot list;00:02:29
+30;View Toutiao hot list;00:02:29
+31;View Baidu hot search;00:02:29
+32;View CSDN hot list;00:02:29
+33;Apply for a friend link;00:03:02
+34;Copy image link;00:03:02
+35;Open https://www.shiyit.com;00:03:02
+36;查看关于我;00:03:30
+37;查看网站源码;00:03:30
+38;进入后台管理;00:03:30
+39;Close the current window;00:04:09
+40;Configure Spring Boot application;00:04:09
+41;Search Elasticsearch index;00:04:09
+42;Write a blog post;00:04:09
+43;Create a Vue component;00:04:09
+44;Deploy Spring Cloud service;00:04:09
+45;Use Redis cache;00:04:09
+46;Set up Linux server;00:04:09
+47;Manage MySQL database;00:04:09
+48;Configure Nginx reverse proxy;00:04:09
+49;Run asynchronous task;00:04:09
+50;Write JavaScript function;00:04:09
+51;Set up Docker container;00:04:09
+52;Implement Aspect oriented programming;00:04:09
+53;Set up OAuth2 authentication;00:04:09
+54;Manage server resources;00:04:09
+55;Style with CSS;00:04:09
+56;Develop Java application;00:04:09
+57;Learn Java concurrency utilities;00:04:09
+58;Handle high concurrency scenarios;00:04:09
+59;Access resources;00:04:09
+60;Use WebSocket for real-time communication;00:04:09
+61;Build UniApp application;00:04:09
+62;Install Baota panel;00:04:09
+63;Set up Vite project;00:04:09
+64;Create Electron application;00:04:09
+65;Reset password;00:04:54
+66;Login;00:04:54
+67;Register;00:04:54
